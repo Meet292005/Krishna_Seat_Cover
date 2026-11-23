@@ -81,7 +81,7 @@ export const Footer: React.FC<FooterProps> = ({ language, t }) => {
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 text-xs text-[#D89B62] font-mono tracking-wide">
           <span>{t.timings}</span>
           <span className="hidden sm:inline text-[#C58A55]/40">•</span>
-          <span>WhatsApp / Support: +91 94292 34262 / 91737748</span>
+          <span>WhatsApp / Support: +91 94292 34262 / +91 91737 74877</span>
         </div>
 
         {/* Divider & Copyright */}

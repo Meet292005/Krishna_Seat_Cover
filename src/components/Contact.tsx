@@ -52,8 +52,8 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
 
   // Dedicated verified mobile and WhatsApp numbers
   const contactPhonePrimary = '+91 94292 34262';
-  const contactPhoneSecondary = '91737748';
-  const contactPhoneDisplay = '+91 94292 34262 / 91737748';
+  const contactPhoneSecondary = '+91 91737 74877';
+  const contactPhoneDisplay = '+91 94292 34262 / +91 91737 74877';
   const addressPlaceholder = 'Main Market Road, Near Town Station, Gujarat, India';
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -79,6 +79,11 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
   const handleCallPrimary = () => {
     soundManager.playHapticClick(500, 0.04);
     window.location.href = `tel:+919429234262`;
+  };
+
+  const handleCallSecondary = () => {
+    soundManager.playHapticClick(500, 0.04);
+    window.location.href = `tel:+919173774877`;
   };
 
   const handleCopyPhone = () => {
@@ -188,12 +193,20 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
                   </div>
                 </div>
 
-                <div className="mt-3 pt-2.5 border-t border-white/5 flex items-center gap-2">
+                <div className="mt-3 pt-2.5 border-t border-white/5 grid grid-cols-2 gap-2">
                   <button
                     onClick={handleCallPrimary}
-                    className="flex-1 py-1.5 px-3 rounded-lg bg-[#1A1411] hover:bg-[#9E5E32] text-xs font-semibold text-[#F3E5D4] hover:text-white transition-all text-center border border-[#C58A55]/30"
+                    className="py-1.5 px-2 rounded-lg bg-[#1A1411] hover:bg-[#9E5E32] text-[11px] font-semibold text-[#F3E5D4] hover:text-white transition-all text-center border border-[#C58A55]/30 truncate"
+                    title="Call 94292 34262"
                   >
-                    {language === 'gu' ? 'કોલ કરો 📞' : 'Call Now 📞'}
+                    📞 94292 34262
+                  </button>
+                  <button
+                    onClick={handleCallSecondary}
+                    className="py-1.5 px-2 rounded-lg bg-[#1A1411] hover:bg-[#9E5E32] text-[11px] font-semibold text-[#F3E5D4] hover:text-white transition-all text-center border border-[#C58A55]/30 truncate"
+                    title="Call 91737 74877"
+                  >
+                    📞 91737 74877
                   </button>
                 </div>
               </div>
