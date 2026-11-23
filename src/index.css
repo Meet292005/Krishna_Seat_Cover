@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: rgba(197, 138, 85, 0.18);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #080706;
+    color: #E5D5C5;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Custom Apple-style scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #080706;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #9E5E32;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C58A55;
+  }
+}
