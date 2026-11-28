@@ -69,6 +69,9 @@ export const Footer: React.FC<FooterProps> = ({ language, t }) => {
           <button onClick={() => scrollTo('services')} className="hover:text-white transition-colors">
             {language === 'gu' ? 'સેવાઓ' : 'Services'}
           </button>
+          <button onClick={() => scrollTo('about')} className="hover:text-white transition-colors">
+            {language === 'gu' ? 'અમારા વિશે' : 'About'}
+          </button>
           <button onClick={() => scrollTo('why-us')} className="hover:text-white transition-colors">
             {language === 'gu' ? 'શા માટે અમે' : 'Why Us'}
           </button>
@@ -81,7 +84,7 @@ export const Footer: React.FC<FooterProps> = ({ language, t }) => {
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 text-xs text-[#D89B62] font-mono tracking-wide">
           <span>{t.timings}</span>
           <span className="hidden sm:inline text-[#C58A55]/40">•</span>
-          <span>WhatsApp / Support: +91 94292 34262 / +91 91737 74877</span>
+          <span>WhatsApp / Support: +91 9429****** / +91 9173******</span>
         </div>
 
         {/* Divider & Copyright */}

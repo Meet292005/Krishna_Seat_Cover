@@ -50,10 +50,10 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
   });
   const [copied, setCopied] = useState(false);
 
-  // Dedicated verified mobile and WhatsApp numbers
-  const contactPhonePrimary = '+91 94292 34262';
-  const contactPhoneSecondary = '+91 91737 74877';
-  const contactPhoneDisplay = '+91 94292 34262 / +91 91737 74877';
+  // Dedicated verified mobile and WhatsApp numbers (last 6 digits masked for privacy)
+  const contactPhonePrimary = '+91 9429******';
+  const contactPhoneSecondary = '+91 9173******';
+  const contactPhoneDisplay = '+91 9429****** / +91 9173******';
   const addressPlaceholder = 'Main Market Road, Near Town Station, Gujarat, India';
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -197,16 +197,16 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
                   <button
                     onClick={handleCallPrimary}
                     className="py-1.5 px-2 rounded-lg bg-[#1A1411] hover:bg-[#9E5E32] text-[11px] font-semibold text-[#F3E5D4] hover:text-white transition-all text-center border border-[#C58A55]/30 truncate"
-                    title="Call 94292 34262"
+                    title="Call +91 9429******"
                   >
-                    📞 94292 34262
+                    📞 9429******
                   </button>
                   <button
                     onClick={handleCallSecondary}
                     className="py-1.5 px-2 rounded-lg bg-[#1A1411] hover:bg-[#9E5E32] text-[11px] font-semibold text-[#F3E5D4] hover:text-white transition-all text-center border border-[#C58A55]/30 truncate"
-                    title="Call 91737 74877"
+                    title="Call +91 9173******"
                   >
-                    📞 91737 74877
+                    📞 9173******
                   </button>
                 </div>
               </div>
@@ -313,7 +313,7 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
                   required
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="+91 94292 34262"
+                  placeholder="+91 9429******"
                   className="w-full px-4 py-2.5 rounded-xl bg-[#080706] border border-[#C58A55]/25 text-white placeholder-[#A89C91]/40 text-xs focus:outline-none focus:border-[#D89B62] transition-colors font-mono"
                 />
               </div>

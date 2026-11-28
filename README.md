@@ -3,7 +3,7 @@
 
 [![Live Website](https://img.shields.io/badge/Live%20Website-krishna--seat--cover.vercel.app-d97706?style=for-the-badge&logo=vercel&logoColor=white)](https://krishna-seat-cover.vercel.app)
 [![WhatsApp Inquiry](https://img.shields.io/badge/WhatsApp-Chat%20Now-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/919429234262?text=Hello%20Krishna%20Seat%20Cover,%20I%20would%20like%20to%20inquire%20about%20your%20services)
-[![Call Us](https://img.shields.io/badge/Call-+91%2094292%2034262-blue?style=for-the-badge&logo=phone)](tel:+919429234262)
+[![Call Us](https://img.shields.io/badge/Call-+91%209429%2A%2A%2A%2A%2A%2A-blue?style=for-the-badge&logo=phone)](tel:+919429234262)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
@@ -69,6 +69,31 @@ See the precision craftsmanship and restoration work directly from our workshop.
     </td>
   </tr>
 </table>
+
+---
+
+## 📖 About Krishna Seat Cover & Bag Repairing (અમારા વિશે)
+
+> ### *"રિપેરિંગ સારું બચત પણ ભરપૂર"*
+> *"Why buy expensive replacements when master repair can restore your cherished gear to factory-grade durability? Quality repair saves money and preserves memories."*
+
+Founded with a passion for precision stitchcraft, leather restoration, and honest artisan service, **Krishna Seat Cover & Bag Repairing (કૃષ્ણ સીટ કવર અને બેગ રિપેરિંગ)** has been the trusted sanctuary for daily commuters, long-distance riders, students, and families across Gujarat for over **15 years**.
+
+### 🌟 Heritage & Craftsmanship Pillars
+
+- 🏍️ **Master Leather & Ergonomic Saddle Craft**: We specialize in handcrafted high-density waterproof foam padding and UV-stabilized diamond quilting for all two-wheelers (Hero Splendor, Honda Shine, Activa, Royal Enfield, Pulsar, and more).
+- 🧥 **Precision Zipper Architecture & Leather Restoration**: From vintage riding jackets to heavy winter outerwear, we install heavy-gauge metal zip tracks and smooth-glide sliders without distorting original leather seams.
+- 🎒 **Heavy-Duty Luggage & Bag Reinforcement**: We repair school backpacks, college bags, trolley suitcases, and designer purses with industrial bonded nylon threading that never frays.
+- ⚡ **Eco-Friendly & Wallet-Friendly**: Our motto *"રિપેરિંગ સારું બચત પણ ભરપૂર"* means every repair is engineered to last seasons longer than generic fixes, saving customers substantial money compared to buying new products.
+
+### 🏆 Workshop Track Record
+
+| Metric | Achievement | Description |
+| :---: | :---: | :--- |
+| ⏳ **15+ Years** | Proven Experience | Master tailoring and leathercraft heritage |
+| 👥 **10,000+** | Satisfied Patrons | Trusted by riders, travelers, and local families |
+| 🛡️ **100%** | Quality Guaranteed | Industrial-grade thread, durable zippers & waterproof materials |
+| ⚡ **Same Day** | Fast Turnaround | Quick turnaround service for daily commuting needs |
 
 ---
 
@@ -139,8 +164,8 @@ npm run preview
 Have a seat cover, jacket, or bag that needs expert care? Reach out directly:
 
 - **Workshop Name**: Krishna Seat Cover & Bag Repairing (કૃષ્ણ સીટ કવર અને બેગ રિપેરિંગ)
-- **Primary / WhatsApp**: [**+91 94292 34262**](https://wa.me/919429234262?text=Hello%20Krishna%20Seat%20Cover,%20I%20want%20to%20repair%20my%20seat%20cover%20/%20bag)
-- **Secondary Phone**: [**+91 91737 74877**](tel:+919173774877)
+- **Primary / WhatsApp**: [**+91 9429****** (Chat on WhatsApp)**](https://wa.me/919429234262?text=Hello%20Krishna%20Seat%20Cover,%20I%20want%20to%20repair%20my%20seat%20cover%20/%20bag)
+- **Secondary Phone**: [**+91 9173****** (Direct Call)**](tel:+919173774877)
 - **Tagline**: *"રિપેરિંગ સારું બચત પણ ભરપૂર"* (Superior Repairing, Maximum Savings)
 - **Official Live Website**: [https://krishna-seat-cover.vercel.app](https://krishna-seat-cover.vercel.app)
 - **GitHub Repository**: [https://github.com/Meet292005/Krishna_Seat_Cover](https://github.com/Meet292005/Krishna_Seat_Cover)

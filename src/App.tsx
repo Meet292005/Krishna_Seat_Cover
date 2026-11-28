@@ -5,6 +5,7 @@ import { HeroCanvas } from './components/HeroCanvas';
 import { CinematicTransition } from './components/CinematicTransition';
 import { JacketZipperCanvas } from './components/JacketZipperCanvas';
 import { Services } from './components/Services';
+import { About } from './components/About';
 import { WhyUs } from './components/WhyUs';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
@@ -61,13 +62,19 @@ export const App: React.FC = () => {
           t={t.services}
         />
 
-        {/* SECTION 4: Why Choose Us */}
+        {/* SECTION 4: About Our Craftsmanship & Heritage */}
+        <About
+          language={language}
+          t={t.about}
+        />
+
+        {/* SECTION 5: Why Choose Us */}
         <WhyUs
           language={language}
           t={t.whyUs}
         />
 
-        {/* SECTION 5: Shop Information and Contact */}
+        {/* SECTION 6: Shop Information and Contact */}
         <Contact
           language={language}
           t={t.contact}

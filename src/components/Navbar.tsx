@@ -37,7 +37,7 @@ export const Navbar: React.FC<NavbarProps> = ({ language, onToggleLanguage, t })
       setIsScrolled(window.scrollY > 40);
 
       // Simple active section detection
-      const sections = ['home', 'jacket-zipper', 'services', 'why-us', 'contact'];
+      const sections = ['home', 'jacket-zipper', 'services', 'about', 'why-us', 'contact'];
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
         if (el) {
@@ -58,6 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({ language, onToggleLanguage, t })
     { id: 'home', label: t.home },
     { id: 'jacket-zipper', label: t.zipper },
     { id: 'services', label: t.services },
+    { id: 'about', label: t.about },
     { id: 'why-us', label: t.whyUs },
     { id: 'contact', label: t.contact },
   ];

@@ -11,6 +11,8 @@ interface AboutProps {
     description: string;
     storyParagraph1: string;
     storyParagraph2: string;
+    motto?: string;
+    mottoSub?: string;
     stats: Array<{ value: string; label: string }>;
     values: Array<{ title: string; desc: string }>;
   };
@@ -85,6 +87,23 @@ export const About: React.FC<AboutProps> = ({ language, t }) => {
               <p className="mt-3 text-sm sm:text-base text-[#A69B90] leading-relaxed">
                 {t.storyParagraph2}
               </p>
+
+              {/* Brand Motto Banner */}
+              <div className="mt-6 p-4 rounded-2xl bg-[#0C0A09] border border-[#8B542F]/40 flex items-start gap-3.5 shadow-lg">
+                <div className="w-9 h-9 rounded-xl bg-[#8B542F]/30 border border-[#B77A4C]/50 flex items-center justify-center shrink-0 text-[#B77A4C] font-bold text-sm">
+                  ★
+                </div>
+                <div>
+                  <div className="text-sm font-bold text-[#E8D7C3] tracking-wide">
+                    {t.motto ? `"${t.motto}"` : (language === 'gu' ? '"રિપેરિંગ સારું બચત પણ ભરપૂર"' : '"Superior Repairing, Maximum Savings"')}
+                  </div>
+                  <div className="text-xs text-[#A69B90] mt-1 leading-relaxed">
+                    {t.mottoSub || (language === 'gu'
+                      ? 'નવી વસ્તુ ખરીદવા કરતાં ઉત્તમ રિપેરિંગ કરાવીને પૈસા બચાવો અને તમારી પ્રિય વસ્તુને નવું જીવન આપો.'
+                      : 'Why replace when you can restore? Save money and give your favorite gear a durable second life with expert craftsmanship.')}
+                  </div>
+                </div>
+              </div>
 
               {/* 3 Pillars List */}
               <div className="mt-8 space-y-4 pt-6 border-t border-white/5">
