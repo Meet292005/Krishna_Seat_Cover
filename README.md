@@ -164,7 +164,7 @@ npm run preview
 Have a seat cover, jacket, or bag that needs expert care? Reach out directly:
 
 - **Workshop Name**: Krishna Seat Cover & Bag Repairing (કૃષ્ણ સીટ કવર અને બેગ રિપેરિંગ)
-- **Address**: Dipali Chowk, Bortalav Bank Colony Road, Bhavnagar, Gujarat 364003
+- **Address**: Dipali Chowk, Bortalav Bank Colony Road, Bhavnagar, Gujarat 364003 ([**Open on Google Maps**](https://maps.app.goo.gl/jL24mFCouG2R4CNE7))
 - **Primary / WhatsApp**: [**+91 9429****** (Chat on WhatsApp)**](https://wa.me/919429234262?text=Hello%20Krishna%20Seat%20Cover,%20I%20want%20to%20repair%20my%20seat%20cover%20/%20bag)
 - **Secondary Phone**: [**+91 9173****** (Direct Call)**](tel:+919173774877)
 - **Tagline**: *"રિપેરિંગ સારું બચત પણ ભરપૂર"* (Superior Repairing, Maximum Savings)

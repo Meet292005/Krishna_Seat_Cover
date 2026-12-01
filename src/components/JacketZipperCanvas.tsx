@@ -211,7 +211,7 @@ export const JacketZipperCanvas: React.FC<JacketZipperCanvasProps> = ({ language
             </div>
             <div>
               <div className="text-xs font-medium text-[#D89B62]">
-                {language === 'gu' ? 'હેવી-ડ્યુટી મરામત' : 'Heavy-Duty Repair'}
+                {language === 'gu' ? 'હેવી-ડ્યુટી ઝિપ રિપેરિંગ' : 'Heavy-Duty Repair'}
               </div>
               <h3 className="text-lg sm:text-xl font-semibold text-[#EFE9DE] font-gujarati">
                 {language === 'gu' ? 'બધી જ પ્રકારના જેકેટ અને બેગ રિપેરિંગ' : 'All Types of Jacket & Bag Zipper Repair'}

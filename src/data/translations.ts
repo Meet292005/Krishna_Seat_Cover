@@ -312,7 +312,7 @@ export const translations = {
     },
     services: {
       tag: 'અમારી વિશેષ સેવાઓ',
-      heading: 'નિષ્ણાત મરામત અને ટકાઉ કામ',
+      heading: 'ચોખ્ખું રિપેરિંગ અને મજબૂત ફિટિંગ કામ',
       subheading: 'બાઇક-સ્કૂટર સીટ કવર, સ્કૂલ/ટ્રાવેલ બેગ રિપેરિંગ, જેકેટ ચેઇન અને કપડાં ફિટિંગ.',
       filterAll: 'તમામ સેવાઓ',
       filterMotorcycle: 'મોટરસાઇકલ',
@@ -432,7 +432,7 @@ export const servicesData: ServiceItem[] = [
     fullDescEn: 'Expert restoration for school backpacks, executive laptop bags, heavy travel duffels, trekking rucksacks, and leather luggage bags. We fix torn straps, handles, bases, and lining with heavy-duty thread.',
     fullDescGu: 'સ્કૂલ બેગ, લેપટોપ બેગ, ટ્રાવેલ ટ્રોલી બેગ, ટ્રેકિંગ બેગ અને લેધર બેગનું મજબૂત રિપેરિંગ. તૂટેલા પટ્ટા, હેન્ડલ અને બેઝનું પાકું કામ.',
     featuresEn: ['Torn Strap Reinforcement', 'Heavy-Duty Stitching', 'Handle & Wheel Replacement', 'Luggage Base Padding'],
-    featuresGu: ['તૂટેલા પટ્ટાનું મજબૂત રિઇન્ફોર્સમેન્ટ', 'પાકી ડબલ સિલાઈ', 'હેન્ડલ અને વ્હીલ બદલવું', 'બેઝ અને લાઇનિંગ મરામત'],
+    featuresGu: ['તૂટેલા પટ્ટાનું મજબૂત રિઇન્ફોર્સમેન્ટ', 'પાકી ડબલ સિલાઈ', 'હેન્ડલ અને વ્હીલ બદલવું', 'બેઝ અને અંદરના અસ્તરનું રિપેરિંગ'],
     turnaroundEn: 'Same Day Service',
     turnaroundGu: 'તે જ દિવસે ડિલિવરી',
     iconName: 'Luggage',

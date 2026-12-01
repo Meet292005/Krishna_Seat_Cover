@@ -67,8 +67,8 @@ export const About: React.FC<AboutProps> = ({ language, t }) => {
                 <Scissors className="w-5 h-5 text-[#8B4E24]" strokeWidth={1.5} />
                 <span>
                   {language === 'gu'
-                    ? 'સિલાઈ અને મરામતની વર્ષો જૂની પરંપરા'
-                    : 'The Tradition of Enduring Stitchcraft'}
+                    ? '૧૫+ વર્ષનો અનુભવ અને પાકી સિલાઈ કામગીરી'
+                    : 'Years of Reliable Stitching & Repair Work'}
                 </span>
               </h3>
 

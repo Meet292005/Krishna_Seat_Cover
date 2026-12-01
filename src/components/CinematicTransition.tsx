@@ -23,7 +23,7 @@ export const CinematicTransition: React.FC<CinematicTransitionProps> = ({ langua
         {/* High-Contrast Espresso Heading */}
         <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[#1F1B16] tracking-tight font-display">
           {language === 'gu'
-            ? 'સીટ કવર ઉપરાંત, જેકેટ અને બેગની પાકી મરામત'
+            ? 'સીટ કવર ઉપરાંત, જેકેટ અને બેગનું પાકું રિપેરિંગ'
             : 'The Same Care for Your Jackets & Bags'}
         </h3>
 

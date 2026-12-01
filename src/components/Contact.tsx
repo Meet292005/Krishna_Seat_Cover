@@ -52,7 +52,7 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
   // Dedicated verified mobile and WhatsApp numbers (last 6 digits masked for privacy)
   const contactPhonePrimary = '+91 9429******';
   const contactPhoneDisplay = '+91 9429****** / +91 9173******';
-  const mapsQuery = 'Dipali Chowk, Bortalav Bank Colony Road, Bhavnagar, Gujarat 364003';
+  const mapsShareUrl = 'https://maps.app.goo.gl/jL24mFCouG2R4CNE7';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -93,7 +93,7 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
 
   const handleOpenMaps = () => {
     soundManager.playHapticClick(500, 0.04);
-    window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`, '_blank');
+    window.open(mapsShareUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -255,29 +255,39 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
                 </button>
               </div>
 
-              {/* Clean Interactive Map Surface */}
-              <button
-                type="button"
-                onClick={handleOpenMaps}
-                className="mt-5 h-44 w-full rounded-xl bg-[#FDFBF7] hover:bg-[#F7F4EE] border border-[#1F1B16]/10 relative overflow-hidden flex items-center justify-center transition-colors duration-150"
-              >
-                <div className="text-center p-4">
-                  <div className="w-11 h-11 rounded-full bg-[#8B4E24] text-white flex items-center justify-center mx-auto mb-2.5">
-                    <MapPin className="w-5 h-5" strokeWidth={1.5} />
-                  </div>
-                  <div className="text-xs sm:text-sm font-semibold text-[#1F1B16] font-display">
-                    Krishna Seat Cover & Bag Repairing
-                  </div>
-                  <div className="text-xs font-medium text-[#8B4E24] mt-0.5">
-                    {t.addressValue}
-                  </div>
-                  <div className="text-xs text-[#5E554A] mt-1">
+              {/* Interactive Live Google Map Embed */}
+              <div className="mt-5 rounded-xl overflow-hidden border border-[#1F1B16]/15 bg-[#FDFBF7]">
+                <iframe
+                  title="Krishna Seat Cover & Bag Repairing — Dipali Chowk, Bortalav, Bhavnagar"
+                  src="https://maps.google.com/maps?q=21.7572235,72.1149032&z=17&output=embed"
+                  className="w-full h-60 border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+                <div className="px-4 py-3 bg-[#FDFBF7] border-t border-[#1F1B16]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="text-xs text-[#5E554A]">
+                    <span className="font-semibold text-[#1F1B16]">KRISHNA BAG • </span>
                     {language === 'gu'
-                      ? 'દુકાનની લોકેશન ગૂગલ મેપ્સ પર ખોલવા અહીં ક્લિક કરો'
-                      : 'Click to open route navigation on Google Maps'}
+                      ? 'દીપાલી ચોક, બોરતળાવ, ભાવનગર'
+                      : 'Dipali Chowk, Bortalav, Bhavnagar'}
                   </div>
+                  <a
+                    href={mapsShareUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => soundManager.playHapticClick(500, 0.04)}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8B4E24] hover:text-[#542E15] transition-colors duration-150"
+                  >
+                    <span>
+                      {language === 'gu'
+                        ? 'ગૂગલ મેપ્સ એપમાં રસ્તો જુઓ'
+                        : 'Get Directions on Google Maps'}
+                    </span>
+                    <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  </a>
                 </div>
-              </button>
+              </div>
             </div>
           </div>
 
