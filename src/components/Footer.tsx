@@ -80,9 +80,15 @@ export const Footer: React.FC<FooterProps> = ({ language, t }) => {
           </button>
         </nav>
 
-        {/* Business Hours & Mobile Numbers */}
-        <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 text-xs text-[#D89B62] font-mono tabular-nums">
+        {/* Business Hours, Address & Mobile Numbers */}
+        <div className="mt-6 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2 sm:gap-5 text-xs text-[#D89B62] font-mono tabular-nums">
           <span>{t.timings}</span>
+          <span className="hidden sm:inline text-white/20">•</span>
+          <span>
+            {language === 'gu'
+              ? 'દીપાલી ચોક, બોરતળાવ બેંક કોલોની રોડ, ભાવનગર 364003'
+              : 'Dipali Chowk, Bortalav Bank Colony Road, Bhavnagar 364003'}
+          </span>
           <span className="hidden sm:inline text-white/20">•</span>
           <span>WhatsApp / Support: +91 9429****** / +91 9173******</span>
         </div>

@@ -52,7 +52,7 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
   // Dedicated verified mobile and WhatsApp numbers (last 6 digits masked for privacy)
   const contactPhonePrimary = '+91 9429******';
   const contactPhoneDisplay = '+91 9429****** / +91 9173******';
-  const addressPlaceholder = 'Main Market Road, Near Town Station, Gujarat, India';
+  const mapsQuery = 'Dipali Chowk, Bortalav Bank Colony Road, Bhavnagar, Gujarat 364003';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -93,7 +93,7 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
 
   const handleOpenMaps = () => {
     soundManager.playHapticClick(500, 0.04);
-    window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Krishna Seat Cover Gujarat')}`, '_blank');
+    window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`, '_blank');
   };
 
   return (
@@ -237,7 +237,7 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
                       {t.addressTitle}
                     </div>
                     <div className="text-sm font-semibold text-[#1F1B16] mt-0.5">
-                      {addressPlaceholder}
+                      {t.addressValue}
                     </div>
                     <div className="text-xs text-[#5E554A] mt-1 flex items-center gap-1.5">
                       <AlertCircle className="w-3.5 h-3.5 text-[#8B4E24] shrink-0" strokeWidth={1.5} />
@@ -267,6 +267,9 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
                   </div>
                   <div className="text-xs sm:text-sm font-semibold text-[#1F1B16] font-display">
                     Krishna Seat Cover & Bag Repairing
+                  </div>
+                  <div className="text-xs font-medium text-[#8B4E24] mt-0.5">
+                    {t.addressValue}
                   </div>
                   <div className="text-xs text-[#5E554A] mt-1">
                     {language === 'gu'

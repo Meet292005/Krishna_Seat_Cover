@@ -35,10 +35,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ language }) => {
       aGu: 'હા. શર્ટ સ્લિમ-ફિટિંગ, ફોર્મલ પેન્ટની કમર અને મોરી ટેપરિંગ તેમજ જીન્સની લંબાઈ ઓરિજિનલ હેમ (મોરી) જળવાઈ રહે તે રીતે એક્સપર્ટ સિલાઈથી કરી આપવામાં આવે છે.',
     },
     {
-      qEn: 'How can I check pricing or book before visiting the shop?',
-      qGu: 'દુકાને આવતા પહેલાં ભાવ કેવી રીતે પૂછી શકાય?',
-      aEn: 'Click any service or send a quick photo of your bike seat, bag, jacket, or clothes on WhatsApp. Our workshop is open all 7 days from 9:00 AM to 9:00 PM.',
-      aGu: 'તમારી બાઇક સીટ, બેગ, જેકેટ કે કપડાંનો ફોટો વ્હોટ્સએપ પર મોકલીને તુરંત અંદાજિત ભાવ અને સમય જાણી શકો છો. દુકાન સાતેય દિવસ સવારે ૯ થી રાત્રે ૯ સુધી ખુલ્લી રહે છે.',
+      qEn: 'What are your shop address, timings, and how can I get an estimate?',
+      qGu: 'દુકાનનું સરનામું, સમય શું છે અને ભાવ કેવી રીતે પૂછી શકાય?',
+      aEn: 'Our workshop is located at Dipali Chowk, Bortalav Bank Colony Road, Bhavnagar (364003) and is open all 7 days from 9:00 AM to 9:00 PM. Send a photo of your bike seat, bag, jacket, or clothes on WhatsApp for quick pricing.',
+      aGu: 'અમારી દુકાન દીપાલી ચોક, બોરતળાવ બેંક કોલોની રોડ, ભાવનગર (૩૬૪૦૦૩) ખાતે સાતેય દિવસ સવારે ૯ થી રાત્રે ૯ સુધી ખુલ્લી રહે છે. બાઇક સીટ, બેગ, જેકેટ કે કપડાંનો ફોટો વ્હોટ્સએપ પર મોકલી તુરંત ભાવ પૂછી શકો છો.',
     },
   ];
 
