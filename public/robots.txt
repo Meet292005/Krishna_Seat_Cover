@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Search engine bots
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-Video
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://krishna-seat-cover.vercel.app/sitemap.xml
+Host: https://krishna-seat-cover.vercel.app

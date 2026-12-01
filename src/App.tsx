@@ -9,6 +9,7 @@ import { BeforeAfterSlider } from './components/BeforeAfterSlider';
 import { Services } from './components/Services';
 import { About } from './components/About';
 import { WhyUs } from './components/WhyUs';
+import { FaqSection } from './components/FaqSection';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { MessageCircle } from 'lucide-react';
@@ -88,7 +89,10 @@ export const App: React.FC = () => {
           t={t.whyUs}
         />
 
-        {/* SECTION 8: Shop Information and Contact */}
+        {/* SECTION 8: Popular Specialties & Interactive FAQ (SEO + Quick Lookup) */}
+        <FaqSection language={language} />
+
+        {/* SECTION 9: Shop Information and Contact */}
         <Contact
           language={language}
           t={t.contact}

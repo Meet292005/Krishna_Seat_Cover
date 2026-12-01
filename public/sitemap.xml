@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+  xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
+>
+  <url>
+    <loc>https://krishna-seat-cover.vercel.app/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://krishna-seat-cover.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://krishna-seat-cover.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krishna-seat-cover.vercel.app/" />
+
+    <image:image>
+      <image:loc>https://krishna-seat-cover.vercel.app/og-image.jpg</image:loc>
+      <image:title>Krishna Seat Cover &amp; Bag Repairing — Custom Motorcycle Saddles &amp; Leathercraft</image:title>
+      <image:caption>Custom bike seat covers, jacket zipper replacement, bag repairing, and garment fitting in Gujarat.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://krishna-seat-cover.vercel.app/frames/ezgif-frame-285.jpg</image:loc>
+      <image:title>Hero Splendor Custom Brown Diamond-Quilted Motorcycle Seat Cover</image:title>
+    </image:image>
+
+    <video:video>
+      <video:thumbnail_loc>https://krishna-seat-cover.vercel.app/frames/ezgif-frame-300.jpg</video:thumbnail_loc>
+      <video:title>Custom Motorcycle Seat Cover Craftsmanship — Krishna Seat Cover</video:title>
+      <video:description>Handcrafted diamond-quilted waterproof seat cover fitting for Hero Splendor, Royal Enfield, Activa, and all motorcycles.</video:description>
+      <video:content_loc>https://krishna-seat-cover.vercel.app/videos/motorcycle-seat-cover.mp4</video:content_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://krishna-seat-cover.vercel.app/og-image.jpg</video:thumbnail_loc>
+      <video:title>Jacket Zipper Replacement &amp; Chain Repair — Krishna Seat Cover</video:title>
+      <video:description>4-phase leather and winter jacket heavy metal zipper restoration and smooth runner fitting.</video:description>
+      <video:content_loc>https://krishna-seat-cover.vercel.app/videos/jacket-zipper.mp4</video:content_loc>
+    </video:video>
+  </url>
+</urlset>
