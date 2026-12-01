@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
-import { 
-  Phone, 
-  MessageCircle, 
-  Clock, 
-  MapPin, 
-  Sparkles, 
-  Send, 
-  Check, 
-  Copy, 
+import {
+  Phone,
+  MessageCircle,
+  Clock,
+  MapPin,
+  Send,
+  Check,
+  Copy,
   ExternalLink,
-  AlertCircle 
+  AlertCircle
 } from 'lucide-react';
 import { soundManager } from '../utils/audio';
 
@@ -52,7 +51,6 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
 
   // Dedicated verified mobile and WhatsApp numbers (last 6 digits masked for privacy)
   const contactPhonePrimary = '+91 9429******';
-  const contactPhoneSecondary = '+91 9173******';
   const contactPhoneDisplay = '+91 9429****** / +91 9173******';
   const addressPlaceholder = 'Main Market Road, Near Town Station, Gujarat, India';
 
@@ -60,7 +58,7 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
     e.preventDefault();
     soundManager.playHapticClick(700, 0.06);
 
-    const text = 
+    const text =
       language === 'gu'
         ? `*ક્રિષ્ના સિટકવર વેબસાઇટ પૂછપરછ*%0A%0A` +
           `*નામ:* ${formData.name || 'ગ્રાહક'}%0A` +
@@ -99,132 +97,127 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
   };
 
   return (
-    <section id="contact" className="relative py-28 md:py-36 bg-[#080706] overflow-hidden">
-      {/* Background Lighting */}
-      <div className="absolute top-1/2 right-1/4 w-[600px] h-[600px] bg-[#9E5E32]/12 rounded-full blur-[160px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+    <section id="contact" className="relative py-20 md:py-28 bg-[#EFE9DF] border-t border-[#1F1B16]/10">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Header */}
-        <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#120E0C]/90 border border-[#C58A55]/35 mb-4 shadow-xl shadow-black/50">
-            <Sparkles className="w-3.5 h-3.5 text-[#D89B62]" />
-            <span className="text-[11px] font-semibold tracking-[0.2em] text-[#F3E5D4] uppercase">
-              {t.tag}
-            </span>
+        <div className="max-w-3xl mb-12">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#8B4E24] mb-3">
+            <span className="w-5 h-px bg-[#8B4E24]" />
+            <span>{t.tag}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-6xl font-extrabold text-white tracking-tight font-display">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1F1B16] tracking-tight font-display">
             {t.heading}
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-[#A89C91] leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#5E554A] leading-relaxed">
             {t.subheading}
           </p>
 
-          <div className="mt-4 text-xl sm:text-2xl font-bold text-[#F3E5D4] font-gujarati">
+          <div className="mt-4 text-lg sm:text-xl font-semibold text-[#8B4E24] font-gujarati">
             {t.shopNameGu}
           </div>
         </div>
 
         {/* Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Contact Info Cards & Map Preview (7 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left: Contact Cards & Map Preview */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Quick Action Bar (WhatsApp + Call) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* WhatsApp Button */}
+              {/* WhatsApp Card */}
               <button
                 onClick={() => {
                   soundManager.playHapticClick(650, 0.05);
                   window.open('https://wa.me/919429234262', '_blank');
                 }}
-                className="p-5 rounded-2xl bg-gradient-to-r from-emerald-950/70 to-[#120E0C] border border-emerald-500/40 hover:border-emerald-400 text-left transition-all duration-300 group shadow-xl hover:shadow-[0_0_30px_rgba(16,185,129,0.25)]"
+                className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#16A34A]/30 hover:border-[#16A34A] text-left transition-colors duration-150 shadow-[0_1px_3px_rgba(31,27,22,0.05)]"
               >
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
-                    <MessageCircle className="w-5 h-5 fill-current" />
+                  <div className="w-10 h-10 rounded-xl bg-[#DCFCE7] flex items-center justify-center text-[#15803D]">
+                    <MessageCircle className="w-5 h-5" strokeWidth={1.5} />
                   </div>
-                  <span className="text-[11px] font-mono text-emerald-400 group-hover:translate-x-1 transition-transform">
+                  <span className="text-xs font-medium text-[#15803D]">
                     {language === 'gu' ? 'ચાલુ છે →' : 'Online →'}
                   </span>
                 </div>
-                <div className="mt-3 text-xs text-[#A89C91] font-medium">
+                <div className="mt-3 text-xs text-[#5E554A] font-medium">
                   {t.whatsappTitle}
                 </div>
-                <div className="text-sm sm:text-base font-bold text-white mt-0.5 font-mono">
+                <div className="text-sm sm:text-base font-semibold text-[#1F1B16] mt-0.5 font-mono tabular-nums">
                   {contactPhonePrimary}
                 </div>
-                <div className="text-[11px] text-emerald-400/90 mt-1 flex items-center gap-1">
-                  <span>●</span>
-                  <span>{language === 'gu' ? 'તુરંત જવાબ મેળવો' : 'Tap to chat instantly'}</span>
+                <div className="text-xs text-[#15803D] mt-1 font-medium">
+                  {language === 'gu' ? 'તુરંત જવાબ મેળવો' : 'Tap to chat instantly'}
                 </div>
               </button>
 
-              {/* Call Button */}
-              <div className="p-5 rounded-2xl bg-[#120E0C]/90 border border-[#C58A55]/30 hover:border-[#D89B62]/60 text-left transition-all duration-300 shadow-xl flex flex-col justify-between">
+              {/* Call Card */}
+              <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#1F1B16]/10 text-left shadow-[0_1px_3px_rgba(31,27,22,0.05)] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-xl bg-[#9E5E32]/20 border border-[#D89B62]/40 flex items-center justify-center text-[#D89B62]">
-                      <Phone className="w-5 h-5" />
+                    <div className="w-10 h-10 rounded-xl bg-[#EFE9DF] flex items-center justify-center text-[#8B4E24]">
+                      <Phone className="w-5 h-5" strokeWidth={1.5} />
                     </div>
                     <button
                       onClick={handleCopyPhone}
-                      className="text-[11px] font-mono text-[#A89C91] hover:text-white transition-colors flex items-center gap-1 px-2 py-0.5 rounded bg-black/60 border border-white/5"
+                      className="text-xs font-medium text-[#5E554A] hover:text-[#1F1B16] transition-colors duration-150 flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#EFE9DF]"
                       title="Copy phone numbers"
                     >
                       {copied ? (
                         <>
-                          <Check className="w-3 h-3 text-emerald-400" />
-                          <span className="text-emerald-400">{language === 'gu' ? 'કોપી થયું' : 'Copied'}</span>
+                          <Check className="w-3.5 h-3.5 text-[#15803D]" strokeWidth={1.5} />
+                          <span className="text-[#15803D]">{language === 'gu' ? 'કોપી થયું' : 'Copied'}</span>
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3 h-3" />
+                          <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />
                           <span>{language === 'gu' ? 'કોપી' : 'Copy'}</span>
                         </>
                       )}
                     </button>
                   </div>
-                  <div className="mt-3 text-xs text-[#A89C91] font-medium">
+                  <div className="mt-3 text-xs text-[#5E554A] font-medium">
                     {t.phoneTitle}
                   </div>
-                  <div className="text-sm sm:text-base font-bold text-white mt-0.5 font-mono">
+                  <div className="text-sm font-semibold text-[#1F1B16] mt-0.5 font-mono tabular-nums">
                     {contactPhoneDisplay}
                   </div>
                 </div>
 
-                <div className="mt-3 pt-2.5 border-t border-white/5 grid grid-cols-2 gap-2">
+                <div className="mt-3 pt-3 seam-divider grid grid-cols-2 gap-2">
                   <button
                     onClick={handleCallPrimary}
-                    className="py-1.5 px-2 rounded-lg bg-[#1A1411] hover:bg-[#9E5E32] text-[11px] font-semibold text-[#F3E5D4] hover:text-white transition-all text-center border border-[#C58A55]/30 truncate"
+                    className="h-9 px-2 rounded-lg bg-[#EFE9DF] hover:bg-[#8B4E24] text-xs font-medium text-[#1F1B16] hover:text-white transition-colors duration-150 flex items-center justify-center gap-1.5 font-mono tabular-nums"
                     title="Call +91 9429******"
                   >
-                    📞 9429******
+                    <Phone className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
+                    <span>9429******</span>
                   </button>
                   <button
                     onClick={handleCallSecondary}
-                    className="py-1.5 px-2 rounded-lg bg-[#1A1411] hover:bg-[#9E5E32] text-[11px] font-semibold text-[#F3E5D4] hover:text-white transition-all text-center border border-[#C58A55]/30 truncate"
+                    className="h-9 px-2 rounded-lg bg-[#EFE9DF] hover:bg-[#8B4E24] text-xs font-medium text-[#1F1B16] hover:text-white transition-colors duration-150 flex items-center justify-center gap-1.5 font-mono tabular-nums"
                     title="Call +91 9173******"
                   >
-                    📞 9173******
+                    <Phone className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
+                    <span>9173******</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Business Hours Banner */}
-            <div className="p-6 rounded-2xl bg-[#120E0C]/90 border border-[#C58A55]/30 shadow-xl flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-[#9E5E32]/20 border border-[#D89B62]/30 flex items-center justify-center shrink-0 text-[#D89B62]">
-                <Clock className="w-5 h-5" />
+            {/* Business Hours Card */}
+            <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#1F1B16]/10 shadow-[0_1px_3px_rgba(31,27,22,0.05)] flex items-start gap-4">
+              <div className="w-10 h-10 rounded-xl bg-[#EFE9DF] flex items-center justify-center shrink-0 text-[#8B4E24]">
+                <Clock className="w-5 h-5" strokeWidth={1.5} />
               </div>
               <div>
-                <div className="text-xs font-semibold text-[#D89B62] tracking-wide">
+                <div className="text-xs font-medium text-[#8B4E24]">
                   {t.hoursTitle}
                 </div>
-                <div className="text-base font-bold text-white mt-0.5">
+                <div className="text-base font-semibold text-[#1F1B16] mt-0.5">
                   {t.hoursText}
                 </div>
-                <div className="text-xs text-[#A89C91] mt-1">
+                <div className="text-xs sm:text-sm text-[#5E554A] mt-1">
                   {language === 'gu'
                     ? 'સોમવાર થી રવિવાર — સાતેય દિવસ નિયમિત સેવા ઉપલબ્ધ છે.'
                     : 'Monday through Sunday — Regular services open all 7 days.'}
@@ -232,22 +225,22 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
               </div>
             </div>
 
-            {/* Google Maps Location Card */}
-            <div className="p-6 rounded-3xl bg-[#120E0C]/90 border border-[#C58A55]/30 shadow-2xl overflow-hidden relative">
-              <div className="flex items-start justify-between gap-4">
+            {/* Location Card */}
+            <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#1F1B16]/10 shadow-[0_1px_3px_rgba(31,27,22,0.05)]">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#9E5E32]/20 border border-[#D89B62]/30 flex items-center justify-center shrink-0 text-[#D89B62]">
-                    <MapPin className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-xl bg-[#EFE9DF] flex items-center justify-center shrink-0 text-[#8B4E24]">
+                    <MapPin className="w-5 h-5" strokeWidth={1.5} />
                   </div>
                   <div>
-                    <div className="text-xs font-semibold text-[#D89B62] tracking-wide">
+                    <div className="text-xs font-medium text-[#8B4E24]">
                       {t.addressTitle}
                     </div>
-                    <div className="text-sm font-bold text-white mt-0.5">
+                    <div className="text-sm font-semibold text-[#1F1B16] mt-0.5">
                       {addressPlaceholder}
                     </div>
-                    <div className="text-xs text-[#A89C91] mt-1 flex items-center gap-1.5">
-                      <AlertCircle className="w-3.5 h-3.5 text-[#D89B62]" />
+                    <div className="text-xs text-[#5E554A] mt-1 flex items-center gap-1.5">
+                      <AlertCircle className="w-3.5 h-3.5 text-[#8B4E24] shrink-0" strokeWidth={1.5} />
                       <span>{t.addressHint}</span>
                     </div>
                   </div>
@@ -255,43 +248,46 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
 
                 <button
                   onClick={handleOpenMaps}
-                  className="shrink-0 px-3.5 py-2 rounded-xl bg-[#1A1411] border border-[#C58A55]/35 hover:border-[#D89B62] text-[#F3E5D4] hover:text-white text-xs font-medium flex items-center gap-1.5 transition-all shadow-sm"
+                  className="shrink-0 h-9 px-3.5 rounded-lg bg-[#EFE9DF] hover:bg-[#E7DFD2] text-[#1F1B16] text-xs font-medium flex items-center gap-1.5 transition-colors duration-150 self-start"
                 >
                   <span>{t.mapsBtn}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </button>
               </div>
 
-              {/* Styled Mockup Map Canvas Area */}
-              <div className="mt-6 h-48 w-full rounded-2xl bg-[#080706] border border-[#C58A55]/20 relative overflow-hidden flex items-center justify-center group cursor-pointer" onClick={handleOpenMaps}>
-                <div className="absolute inset-0 opacity-30 bg-[radial-gradient(#C58A55_1px,transparent_1px)] [background-size:16px_16px]" />
-                <div className="relative text-center p-4">
-                  <div className="w-12 h-12 rounded-full bg-[#9E5E32]/30 border border-[#D89B62] flex items-center justify-center mx-auto mb-2 text-[#F3E5D4] shadow-[0_0_25px_rgba(216,155,98,0.4)] animate-bounce">
-                    <MapPin className="w-6 h-6 text-[#D89B62]" />
+              {/* Clean Interactive Map Surface */}
+              <button
+                type="button"
+                onClick={handleOpenMaps}
+                className="mt-5 h-44 w-full rounded-xl bg-[#FDFBF7] hover:bg-[#F7F4EE] border border-[#1F1B16]/10 relative overflow-hidden flex items-center justify-center transition-colors duration-150"
+              >
+                <div className="text-center p-4">
+                  <div className="w-11 h-11 rounded-full bg-[#8B4E24] text-white flex items-center justify-center mx-auto mb-2.5">
+                    <MapPin className="w-5 h-5" strokeWidth={1.5} />
                   </div>
-                  <div className="text-xs font-bold text-white font-display">
-                    KRISHNA SEAT COVER & BAG REPAIRING
+                  <div className="text-xs sm:text-sm font-semibold text-[#1F1B16] font-display">
+                    Krishna Seat Cover & Bag Repairing
                   </div>
-                  <div className="text-[11px] text-[#A89C91] mt-0.5">
+                  <div className="text-xs text-[#5E554A] mt-1">
                     {language === 'gu'
-                      ? 'દુકાનની સાચી લોકેશન ગૂગલ મેપ્સ પર શોધવા અહીં ક્લિક કરો'
-                      : 'Click to open coordinates & route navigation on Google Maps'}
+                      ? 'દુકાનની લોકેશન ગૂગલ મેપ્સ પર ખોલવા અહીં ક્લિક કરો'
+                      : 'Click to open route navigation on Google Maps'}
                   </div>
                 </div>
-              </div>
+              </button>
             </div>
           </div>
 
-          {/* Right: Quick Direct WhatsApp Inquiry Form (5 cols) */}
-          <div className="lg:col-span-5 p-8 rounded-3xl bg-[#120E0C]/95 border border-[#C58A55]/35 shadow-2xl">
-            <h3 className="text-xl font-bold text-white font-display flex items-center gap-2">
-              <MessageCircle className="w-5 h-5 text-[#D89B62]" />
+          {/* Right: Direct WhatsApp Inquiry Form */}
+          <div className="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#1F1B16]/10 shadow-[0_1px_3px_rgba(31,27,22,0.05)]">
+            <h3 className="text-xl font-semibold text-[#1F1B16] font-display flex items-center gap-2">
+              <MessageCircle className="w-5 h-5 text-[#8B4E24]" strokeWidth={1.5} />
               <span>{t.formTitle}</span>
             </h3>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#F3E5D4] mb-1.5">
+                <label className="block text-xs font-medium text-[#1F1B16] mb-1.5">
                   {t.nameLabel}
                 </label>
                 <input
@@ -300,12 +296,12 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder={language === 'gu' ? 'દા.ત. રમેશભાઈ પટેલ' : 'e.g. Ramesh Patel'}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#080706] border border-[#C58A55]/25 text-white placeholder-[#A89C91]/40 text-xs focus:outline-none focus:border-[#D89B62] transition-colors"
+                  className="w-full h-10 px-3.5 rounded-lg bg-[#FDFBF7] border border-[#1F1B16]/15 text-[#1F1B16] placeholder-[#7B7266]/70 text-sm focus:outline-none focus:border-[#8B4E24] transition-colors duration-150"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#F3E5D4] mb-1.5">
+                <label className="block text-xs font-medium text-[#1F1B16] mb-1.5">
                   {t.phoneLabel}
                 </label>
                 <input
@@ -314,18 +310,18 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   placeholder="+91 9429******"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#080706] border border-[#C58A55]/25 text-white placeholder-[#A89C91]/40 text-xs focus:outline-none focus:border-[#D89B62] transition-colors font-mono"
+                  className="w-full h-10 px-3.5 rounded-lg bg-[#FDFBF7] border border-[#1F1B16]/15 text-[#1F1B16] placeholder-[#7B7266]/70 text-sm focus:outline-none focus:border-[#8B4E24] transition-colors duration-150 font-mono tabular-nums"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#F3E5D4] mb-1.5">
+                <label className="block text-xs font-medium text-[#1F1B16] mb-1.5">
                   {t.serviceLabel}
                 </label>
                 <select
                   value={formData.service}
                   onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#080706] border border-[#C58A55]/25 text-white text-xs focus:outline-none focus:border-[#D89B62] transition-colors"
+                  className="w-full h-10 px-3.5 rounded-lg bg-[#FDFBF7] border border-[#1F1B16]/15 text-[#1F1B16] text-sm focus:outline-none focus:border-[#8B4E24] transition-colors duration-150"
                 >
                   <option value="Motorcycle Seat Cover">01. Motorcycle Seat Cover / મોટરસાઇકલ સીટ કવર</option>
                   <option value="Bag Repairing">02. Bag Repairing / બેગ રિપેરિંગ</option>
@@ -338,23 +334,23 @@ export const Contact: React.FC<ContactProps> = ({ language, t }) => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#F3E5D4] mb-1.5">
+                <label className="block text-xs font-medium text-[#1F1B16] mb-1.5">
                   {t.messageLabel}
                 </label>
                 <textarea
                   rows={3}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder={language === 'gu' ? 'બાઇકનું નામ અથવા શું કામ કરાવવું છે તે જણાવો...' : 'Mention your bike model or what repair is needed...'}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#080706] border border-[#C58A55]/25 text-white placeholder-[#A89C91]/40 text-xs focus:outline-none focus:border-[#D89B62] transition-colors resize-none"
+                  placeholder={language === 'gu' ? 'બાઇકનું નામ અથવા શું કામ કરાવવું છે તે જણાવો' : 'Mention your bike model or what repair is needed'}
+                  className="w-full p-3.5 rounded-lg bg-[#FDFBF7] border border-[#1F1B16]/15 text-[#1F1B16] placeholder-[#7B7266]/70 text-sm focus:outline-none focus:border-[#8B4E24] transition-colors duration-150 resize-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#9E5E32] via-[#B97542] to-[#D89B62] hover:shadow-[0_0_25px_rgba(216,155,98,0.45)] text-white text-xs font-semibold tracking-wide transition-all duration-300 shadow-xl flex items-center justify-center gap-2"
+                className="w-full h-11 px-5 rounded-lg bg-[#8B4E24] hover:bg-[#6E3D1B] active:scale-[0.98] text-white text-sm font-medium transition-[background-color,transform] duration-150 flex items-center justify-center gap-2"
               >
-                <Send className="w-4 h-4" />
+                <Send className="w-4 h-4" strokeWidth={1.5} />
                 <span>{t.submitBtn}</span>
               </button>
             </form>

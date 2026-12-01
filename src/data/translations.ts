@@ -81,7 +81,7 @@ export const translations = {
       soundOff: 'Sound: Muted',
     },
     about: {
-      tag: 'HERITAGE & CRAFTSMANSHIP',
+      tag: 'Heritage & Craftsmanship',
       heading: 'Every Detail Matters.',
       subheading: 'Precision stitching, master tailoring, and dedicated repair care for what you cherish.',
       description: 'At Krishna Seat Cover & Bag Repairing, we believe in quality workmanship, reliable service, and customer satisfaction. From motorcycle seat covers to everyday bag and clothing repairs, we bring everything together under one roof.',
@@ -111,7 +111,7 @@ export const translations = {
       ]
     },
     services: {
-      tag: 'OUR WORKSHOP SERVICES',
+      tag: 'Our Workshop Services',
       heading: 'Expert Repairs. Lasting Quality.',
       subheading: 'From custom two-wheeler saddles to heavy-duty zipper replacements and bespoke garment fitting.',
       filterAll: 'All Services',
@@ -122,7 +122,7 @@ export const translations = {
       turnaroundLabel: 'Typical Turnaround',
     },
     showcase: {
-      tag: 'BESPOKE SADDLE CRAFTSMANSHIP',
+      tag: 'Bespoke Saddle Craftsmanship',
       heading: 'Give Your Ride a New Identity.',
       subheading: 'Experience the tactile luxury of our signature brown vintage diamond-quilted seat cover engineered specifically for everyday Indian road endurance.',
       features: [
@@ -148,14 +148,14 @@ export const translations = {
       specCardSubtitle: 'Handcrafted Vintage Brown Finish',
     },
     interactiveSlider: {
-      tag: 'BEFORE & AFTER TRANSFORMATION',
+      tag: 'Before & After Transformation',
       heading: 'See The Krishna Difference.',
       subheading: 'Drag the slider below to witness how our craftsmanship breathes new life into worn motorcycle seats and damaged gear.',
       beforeLabel: 'Worn & Damaged',
       afterLabel: 'Krishna Custom Craft',
     },
     whyUs: {
-      tag: 'THE KRISHNA PLEDGE',
+      tag: 'The Krishna Pledge',
       heading: 'Why Customers Trust Us',
       subheading: 'Four foundational pillars that make our workshop the most recommended destination in the region.',
     },
@@ -166,7 +166,7 @@ export const translations = {
       cta: 'Book Your Service Today',
     },
     contact: {
-      tag: 'VISIT OR REACH OUT',
+      tag: 'Visit or Reach Out',
       heading: "Let's Fix It Right.",
       subheading: 'Visit our workshop or send us a quick snapshot of your seat, bag, or garment on WhatsApp for an immediate quote.',
       shopName: 'Krishna Seat Cover & Bag Repairing',

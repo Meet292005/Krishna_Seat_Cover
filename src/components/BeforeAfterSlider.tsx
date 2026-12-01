@@ -1,5 +1,5 @@
-import React, { useState, useRef, useCallback } from 'react';
-import { Sparkles, MoveHorizontal } from 'lucide-react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
+import { MoveHorizontal } from 'lucide-react';
 import { soundManager } from '../utils/audio';
 
 interface BeforeAfterSliderProps {
@@ -16,110 +16,155 @@ interface BeforeAfterSliderProps {
 export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({ language, t }) => {
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
+  const [containerWidth, setContainerWidth] = useState<number>(0);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const updateWidth = () => {
+      if (containerRef.current) {
+        setContainerWidth(containerRef.current.clientWidth);
+      }
+    };
+    updateWidth();
+    const observer = new ResizeObserver(updateWidth);
+    if (containerRef.current) observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   const handleMove = useCallback((clientX: number) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     const x = clientX - rect.left;
-    const width = rect.width;
-    const percentage = Math.min(100, Math.max(0, (x / width) * 100));
+    const percentage = Math.min(100, Math.max(0, (x / rect.width) * 100));
     setSliderPosition(percentage);
   }, []);
 
-  const handleTouchMove = (e: React.TouchEvent) => {
-    handleMove(e.touches[0].clientX);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging) return;
-    handleMove(e.clientX);
-  };
-
-  const handleMouseDown = (e: React.MouseEvent) => {
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     setIsDragging(true);
+    e.currentTarget.setPointerCapture(e.pointerId);
     soundManager.playHapticClick(480, 0.04);
     handleMove(e.clientX);
   };
 
-  const handleMouseUp = () => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    handleMove(e.clientX);
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     setIsDragging(false);
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowLeft') {
+      setSliderPosition((p) => Math.max(0, p - 5));
+    } else if (e.key === 'ArrowRight') {
+      setSliderPosition((p) => Math.min(100, p + 5));
+    }
   };
 
   return (
-    <section className="relative py-24 bg-[#090807] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+    <section className="relative py-20 md:py-24 bg-[#EFE9DF] border-b border-[#1F1B16]/10">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#15110F] border border-[#8B542F]/30 mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#B77A4C]" />
-            <span className="text-[11px] font-semibold tracking-[0.2em] text-[#E8D7C3] uppercase">
-              {t.tag}
-            </span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-[#8B4E24] mb-3">
+              <span className="w-5 h-px bg-[#8B4E24]" />
+              <span>{t.tag}</span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl font-semibold text-[#1F1B16] tracking-tight font-display">
+              {t.heading}
+            </h2>
+
+            <p className="mt-2 text-sm sm:text-base text-[#5E554A] leading-relaxed">
+              {t.subheading}
+            </p>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-display">
-            {t.heading}
-          </h2>
-
-          <p className="mt-3 text-xs sm:text-sm text-[#A69B90]">
-            {t.subheading}
-          </p>
+          {/* Interactive Quick Preset Buttons */}
+          <div className="flex items-center gap-2 shrink-0">
+            {[
+              { label: language === 'gu' ? 'પહેલા (Before)' : 'Before', val: 85 },
+              { label: '50 / 50', val: 50 },
+              { label: language === 'gu' ? 'પછી (After)' : 'After', val: 15 },
+            ].map((preset) => (
+              <button
+                key={preset.label}
+                onClick={() => {
+                  soundManager.playHapticClick(500, 0.04);
+                  setSliderPosition(preset.val);
+                }}
+                className="h-9 px-3.5 rounded-lg bg-[#FFFFFF] hover:bg-[#FDFBF7] border border-[#1F1B16]/10 text-xs font-medium text-[#1F1B16] transition-colors duration-150 tabular-nums"
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Interactive Comparison Stage */}
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <div
             ref={containerRef}
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUp}
-            onMouseLeave={handleMouseUp}
-            onTouchMove={handleTouchMove}
-            className="relative aspect-video w-full rounded-3xl overflow-hidden border border-[#8B542F]/40 shadow-2xl select-none cursor-ew-resize bg-[#15110F]"
+            role="slider"
+            tabIndex={0}
+            aria-label="Before and after seat cover comparison"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(sliderPosition)}
+            onKeyDown={handleKeyDown}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            className="relative aspect-video w-full rounded-2xl overflow-hidden border border-[#1F1B16]/15 shadow-[0_12px_32px_rgba(31,27,22,0.12)] select-none cursor-ew-resize bg-[#12110F] touch-none focus:outline-none focus:ring-2 focus:ring-[#8B4E24]"
           >
-            {/* After Image (Right / Base) - Frame 300 Complete Hero Splendor with brown seat */}
+            {/* After Image (Right / Base) */}
             <img
               src="/frames/ezgif-frame-290.jpg"
               alt="Krishna Custom Craft Finish"
               className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
             />
-            <div className="absolute top-4 right-4 z-20 px-3 py-1.5 rounded-lg bg-black/75 border border-[#B77A4C]/50 text-xs font-bold text-[#E8D7C3] backdrop-blur-md">
+            <div className="absolute top-4 right-4 z-20 px-3 py-1.5 rounded-lg bg-[#8B4E24] text-xs font-medium text-white">
               {t.afterLabel}
             </div>
 
-            {/* Before Image (Left / Clipped) - Frame 160 approaching plain bike */}
+            {/* Before Image (Left / Clipped) */}
             <div
               style={{ width: `${sliderPosition}%` }}
-              className="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-[#B77A4C] shadow-[0_0_20px_rgba(183,122,76,0.6)] z-10"
+              className="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-white z-10"
             >
               <img
                 src="/frames/ezgif-frame-160.jpg"
                 alt="Original Motorcycle Saddle"
-                className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none max-w-none"
-                style={{ width: containerRef.current ? `${containerRef.current.clientWidth}px` : '100%' }}
+                className="absolute inset-y-0 left-0 h-full object-cover object-center pointer-events-none max-w-none"
+                style={{ width: containerWidth ? `${containerWidth}px` : '100%' }}
               />
-              <div className="absolute top-4 left-4 z-20 px-3 py-1.5 rounded-lg bg-black/75 border border-white/20 text-xs font-bold text-[#A69B90] backdrop-blur-md">
+              <div className="absolute top-4 left-4 z-20 px-3 py-1.5 rounded-lg bg-[#1F1B16]/90 text-xs font-medium text-[#EFE9DE]">
                 {t.beforeLabel}
               </div>
             </div>
 
-            {/* Divider Handle Knob */}
+            {/* Slider Handle Knob */}
             <div
               style={{ left: `${sliderPosition}%` }}
-              className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-30 w-10 h-10 rounded-full bg-[#15110F] border-2 border-[#B77A4C] shadow-[0_0_20px_rgba(0,0,0,0.8),0_0_15px_rgba(183,122,76,0.5)] flex items-center justify-center pointer-events-none"
+              className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-30 w-11 h-11 rounded-full bg-[#FFFFFF] border-2 border-[#8B4E24] shadow-[0_4px_14px_rgba(31,27,22,0.3)] flex items-center justify-center pointer-events-none"
             >
-              <MoveHorizontal className="w-5 h-5 text-white" />
+              <MoveHorizontal className="w-5 h-5 text-[#1F1B16]" strokeWidth={1.75} />
             </div>
           </div>
 
-          {/* Hint under slider */}
-          <div className="mt-3 text-center text-xs text-[#A69B90]/70 flex items-center justify-center gap-2">
-            <MoveHorizontal className="w-3.5 h-3.5 text-[#B77A4C]" />
+          <div className="mt-4 text-center text-xs text-[#5E554A] flex items-center justify-center gap-2">
+            <MoveHorizontal className="w-4 h-4 text-[#8B4E24]" strokeWidth={1.5} />
             <span>
               {language === 'gu'
-                ? 'સ્લાઇડરને ડાબે-જમણે ખસેડીને ફેરફાર જુઓ'
-                : 'Drag slider left and right to inspect the transformation'}
+                ? 'તફાવત જોવા સ્લાઇડરને ડાબે કે જમણે ખસેડો (અથવા ઉપરના બટન દબાવો)'
+                : 'Drag the handle left or right, or use the preset buttons above'}
             </span>
           </div>
         </div>

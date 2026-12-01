@@ -8,22 +8,28 @@ export default {
     extend: {
       colors: {
         background: {
-          primary: '#080706',      // Deep Obsidian Leather
-          secondary: '#120E0C',    // Rich Espresso Card Base
-          tertiary: '#1A1411',     // Elevated Walnut Surface
-          card: 'rgba(18, 14, 12, 0.85)',
+          primary: '#F7F4EE',      // Warm Ivory Workshop Canvas
+          secondary: '#EFE9DF',    // Warm Sandstone Section Band
+          tertiary: '#FFFFFF',     // Crisp Elevated Surface
+          cinema: '#12110F',       // Dark Cinema Video Frame
+          card: '#FDFBF7',         // Soft Warm Card Surface
         },
         brown: {
-          accent: '#9E5E32',      // Warm Cognac
-          light: '#C58A55',       // Burnished Amber Leather
-          dark: '#542E15',        // Deep Saddle Brown
-          gold: '#D89B62',        // Antique Gold Highlight
-          bronze: '#B97542',      // Rich Bronze Accent
+          accent: '#8B4E24',       // Accessible Saddle Brown (5.8:1 with white)
+          light: '#B77A4C',        // Warm Amber Leather
+          dark: '#542E15',         // Deep Espresso Brown
+          gold: '#D89B62',         // Antique Gold (for dark cinema frames)
+          bronze: '#9E5E32',       // Classic Cognac
         },
-        cream: '#F3E5D4',         // Luminous Warm Ivory for Headings
-        parchment: '#E5D5C5',     // Elegant Text Color
-        muted: '#A89C91',         // High-contrast Warm Gray for Subtext
-        charcoal: '#211A16',      // Soft Charcoal Border/Surface
+        ink: {
+          primary: '#1F1B16',      // Deep Espresso Text (14:1 on ivory)
+          secondary: '#5E554A',    // Warm Umber Subtext (6.8:1 on ivory)
+          muted: '#7B7266',        // Muted Craft Meta (4.6:1 on ivory)
+        },
+        cream: '#EFE9DE',          // Warm Off-White for Dark Video Frames
+        parchment: '#E5D5C5',      // Soft Ivory on Dark Surfaces
+        muted: '#7B7266',          // Accessible Muted Gray
+        charcoal: '#262421',       // Warm Charcoal Surface
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],

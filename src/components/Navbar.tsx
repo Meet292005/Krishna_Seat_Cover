@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Menu, 
-  X, 
-  MessageCircle, 
-  Globe, 
-  ChevronRight 
+import {
+  Menu,
+  X,
+  MessageCircle,
+  Globe,
+  ChevronRight
 } from 'lucide-react';
 import { soundManager } from '../utils/audio';
 
@@ -31,13 +31,11 @@ export const Navbar: React.FC<NavbarProps> = ({ language, onToggleLanguage, t })
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
-  // Update on scroll & intersection observer for active section spy
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      setIsScrolled(window.scrollY > 48);
 
-      // Simple active section detection
-      const sections = ['home', 'jacket-zipper', 'services', 'about', 'why-us', 'contact'];
+      const sections = ['home', 'jacket-zipper', 'showcase', 'services', 'about', 'why-us', 'contact'];
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
         if (el) {
@@ -57,9 +55,9 @@ export const Navbar: React.FC<NavbarProps> = ({ language, onToggleLanguage, t })
   const navItems = [
     { id: 'home', label: t.home },
     { id: 'jacket-zipper', label: t.zipper },
+    { id: 'showcase', label: t.showcase },
     { id: 'services', label: t.services },
     { id: 'about', label: t.about },
-    { id: 'why-us', label: t.whyUs },
     { id: 'contact', label: t.contact },
   ];
 
@@ -84,128 +82,161 @@ export const Navbar: React.FC<NavbarProps> = ({ language, onToggleLanguage, t })
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,padding] duration-300 ${
         isScrolled
-          ? 'bg-[#080706]/90 backdrop-blur-md border-b border-[#C58A55]/20 py-3.5 shadow-2xl shadow-black/90'
-          : 'bg-transparent py-5'
+          ? 'bg-[#FDFBF7]/95 backdrop-blur-md border-b border-[#1F1B16]/10 py-3 shadow-[0_1px_2px_rgba(31,27,22,0.06)]'
+          : 'bg-[#12110F]/70 backdrop-blur-md border-b border-white/10 py-4'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between gap-4">
         {/* Brand Logo & Name */}
         <button
           onClick={() => handleNavClick('home')}
-          className="flex items-center gap-3 group text-left"
+          className="flex items-center gap-3 text-left shrink-0"
         >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#9E5E32] to-[#542E15] border border-[#D89B62]/40 flex items-center justify-center font-display font-black text-white text-base shadow-lg shadow-black/60 group-hover:scale-105 transition-transform">
+          <div className="w-9 h-9 rounded-lg bg-[#8B4E24] flex items-center justify-center font-display font-semibold text-white text-base">
             K
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="font-extrabold text-base sm:text-lg tracking-wider text-white font-display group-hover:text-[#F3E5D4] transition-colors">
-                {t.brandName}
-              </span>
-              <span className="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded bg-[#9E5E32]/25 text-[#D89B62] border border-[#C58A55]/30 font-mono">
-                ESTD
-              </span>
+            <div
+              className={`font-semibold text-base tracking-tight font-display transition-colors duration-150 ${
+                isScrolled ? 'text-[#1F1B16]' : 'text-[#EFE9DE]'
+              }`}
+            >
+              {t.brandName}
             </div>
-            <div className="text-[11px] font-medium text-[#A89C91] tracking-tight">
+            <div
+              className={`text-xs transition-colors duration-150 ${
+                isScrolled ? 'text-[#7B7266]' : 'text-[#AAA398]'
+              }`}
+            >
               {t.brandSubtitle}
             </div>
           </div>
         </button>
 
         {/* Center Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2 px-3 py-1.5 rounded-full bg-[#120E0C]/80 border border-[#C58A55]/20 backdrop-blur-md shadow-lg">
+        <nav
+          className={`hidden lg:flex items-center gap-1 px-2 py-1 rounded-xl border transition-colors duration-300 ${
+            isScrolled
+              ? 'bg-[#EFE9DF]/70 border-[#1F1B16]/10'
+              : 'bg-[#1C1A18]/80 border-white/10'
+          }`}
+        >
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-300 relative ${
+                className={`px-3 py-1.5 rounded-lg text-[13px] font-medium transition-[background-color,color] duration-150 ${
                   isActive
-                    ? 'text-white bg-[#9E5E32]/40 border border-[#D89B62]/50 shadow-sm'
-                    : 'text-[#A89C91] hover:text-[#F3E5D4] hover:bg-white/5'
+                    ? isScrolled
+                      ? 'bg-[#FFFFFF] text-[#1F1B16] shadow-[0_1px_2px_rgba(31,27,22,0.06)]'
+                      : 'bg-[#262421] text-[#EFE9DE]'
+                    : isScrolled
+                    ? 'text-[#5E554A] hover:text-[#1F1B16]'
+                    : 'text-[#AAA398] hover:text-[#EFE9DE]'
                 }`}
               >
                 {item.label}
-                {isActive && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#D89B62]" />
-                )}
               </button>
             );
           })}
         </nav>
 
         {/* Right Controls: Language Switch + WhatsApp */}
-        <div className="hidden sm:flex items-center gap-3">
-          {/* Language Toggle */}
+        <div className="hidden sm:flex items-center gap-2 shrink-0">
           <button
             onClick={() => {
               soundManager.playHapticClick(520, 0.04);
               onToggleLanguage();
             }}
-            className="px-3.5 py-1.5 rounded-full bg-[#120E0C]/90 hover:bg-[#1A1411] border border-[#C58A55]/30 hover:border-[#D89B62] text-[#F3E5D4] hover:text-white text-xs font-medium tracking-wide transition-all flex items-center gap-1.5 shadow-sm"
+            className={`px-3 py-2 rounded-lg border text-xs font-medium transition-[background-color,border-color,color] duration-150 flex items-center gap-2 ${
+              isScrolled
+                ? 'bg-[#EFE9DF] hover:bg-[#E7DFD2] border-[#1F1B16]/10 text-[#1F1B16]'
+                : 'bg-[#1C1A18] hover:bg-[#262421] border-white/15 text-[#EFE9DE]'
+            }`}
             title="Switch Language / ભાષા બદલો"
           >
-            <Globe className="w-3.5 h-3.5 text-[#D89B62]" />
+            <Globe className={`w-4 h-4 ${isScrolled ? 'text-[#8B4E24]' : 'text-[#D89B62]'}`} strokeWidth={1.5} />
             <span>{t.languageSwitch}</span>
           </button>
 
-          {/* WhatsApp Action Button */}
           <button
             onClick={handleWhatsAppClick}
-            className="px-4 py-2 rounded-full bg-gradient-to-r from-[#9E5E32] via-[#B97542] to-[#D89B62] hover:shadow-[0_0_20px_rgba(216,155,98,0.4)] text-white text-xs font-semibold tracking-wide transition-all duration-300 shadow-md flex items-center gap-2"
+            className="px-4 py-2 rounded-lg bg-[#8B4E24] hover:bg-[#6E3D1B] active:scale-[0.98] text-white text-xs font-medium transition-[background-color,transform] duration-150 flex items-center gap-2"
           >
-            <MessageCircle className="w-3.5 h-3.5 fill-current" />
+            <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
             <span>{t.whatsappBtn}</span>
           </button>
         </div>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile Controls */}
         <div className="flex sm:hidden items-center gap-2">
           <button
             onClick={onToggleLanguage}
-            className="p-2 rounded-lg bg-[#120E0C] border border-[#C58A55]/25 text-xs text-[#F3E5D4]"
+            className={`px-2.5 py-2 rounded-lg border text-xs font-medium ${
+              isScrolled
+                ? 'bg-[#EFE9DF] border-[#1F1B16]/10 text-[#1F1B16]'
+                : 'bg-[#1C1A18] border-white/15 text-[#EFE9DE]'
+            }`}
             aria-label="Language"
           >
             {language === 'en' ? 'GU' : 'EN'}
           </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2.5 rounded-xl bg-[#120E0C] border border-[#C58A55]/30 text-[#F3E5D4] hover:text-white"
+            className={`p-2 rounded-lg border ${
+              isScrolled
+                ? 'bg-[#EFE9DF] border-[#1F1B16]/10 text-[#1F1B16]'
+                : 'bg-[#1C1A18] border-white/15 text-[#EFE9DE]'
+            }`}
             aria-label="Toggle Navigation"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" strokeWidth={1.5} /> : <Menu className="w-5 h-5" strokeWidth={1.5} />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="sm:hidden bg-[#080706]/98 border-b border-[#C58A55]/30 backdrop-blur-2xl px-6 py-6 animate-in slide-in-from-top-4 duration-300">
-          <div className="flex flex-col gap-2">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => handleNavClick(item.id)}
-                className={`w-full text-left py-3 px-4 rounded-xl text-sm font-medium flex items-center justify-between transition-colors ${
-                  activeSection === item.id
-                    ? 'bg-[#9E5E32]/35 text-white border border-[#D89B62]/45'
-                    : 'text-[#A89C91] hover:text-white hover:bg-white/5'
-                }`}
-              >
-                <span>{item.label}</span>
-                <ChevronRight className="w-4 h-4 text-[#D89B62]" />
-              </button>
-            ))}
+        <div
+          className={`lg:hidden border-b px-6 py-4 ${
+            isScrolled
+              ? 'bg-[#FDFBF7] border-[#1F1B16]/10'
+              : 'bg-[#12110F] border-white/10'
+          }`}
+        >
+          <div className="flex flex-col gap-1">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => handleNavClick(item.id)}
+                  className={`w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium flex items-center justify-between transition-colors duration-150 ${
+                    isActive
+                      ? isScrolled
+                        ? 'bg-[#EFE9DF] text-[#1F1B16]'
+                        : 'bg-[#262421] text-[#EFE9DE]'
+                      : isScrolled
+                      ? 'text-[#5E554A] hover:text-[#1F1B16]'
+                      : 'text-[#AAA398] hover:text-[#EFE9DE]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <ChevronRight className={`w-4 h-4 ${isScrolled ? 'text-[#8B4E24]' : 'text-[#D89B62]'}`} strokeWidth={1.5} />
+                </button>
+              );
+            })}
 
-            <div className="pt-4 border-t border-white/10 flex flex-col gap-2.5">
+            <div className="pt-3 mt-2 seam-divider">
               <button
                 onClick={handleWhatsAppClick}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#9E5E32] via-[#B97542] to-[#D89B62] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-lg"
+                className="w-full py-2.5 px-4 rounded-lg bg-[#8B4E24] hover:bg-[#6E3D1B] text-white text-sm font-medium flex items-center justify-center gap-2"
               >
-                <MessageCircle className="w-4 h-4 fill-current" />
+                <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
                 <span>{t.whatsappBtn}</span>
               </button>
             </div>

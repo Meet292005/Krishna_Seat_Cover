@@ -4,6 +4,8 @@ import { Navbar } from './components/Navbar';
 import { HeroCanvas } from './components/HeroCanvas';
 import { CinematicTransition } from './components/CinematicTransition';
 import { JacketZipperCanvas } from './components/JacketZipperCanvas';
+import { Showcase } from './components/Showcase';
+import { BeforeAfterSlider } from './components/BeforeAfterSlider';
 import { Services } from './components/Services';
 import { About } from './components/About';
 import { WhyUs } from './components/WhyUs';
@@ -32,8 +34,8 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#080706] text-[#E5D5C5] relative selection:bg-[#9E5E32] selection:text-white">
-      {/* Fixed Glassmorphism Navbar */}
+    <div className="min-h-screen bg-[#F7F4EE] text-[#1F1B16] relative selection:bg-[#8B4E24] selection:text-white">
+      {/* Adaptive Header Navigation */}
       <Navbar
         language={language}
         onToggleLanguage={toggleLanguage}
@@ -41,63 +43,74 @@ export const App: React.FC = () => {
       />
 
       <main>
-        {/* SECTION 1: Motorcycle Seat Cover Installation Animation */}
+        {/* SECTION 1 (Cinema Moment): Motorcycle Seat Cover Installation Video */}
         <HeroCanvas
           language={language}
           t={t.hero}
         />
 
-        {/* Short Cinematic Transition with Dark Background */}
+        {/* Warm Daylight Bridge into Restoration */}
         <CinematicTransition language={language} />
 
-        {/* SECTION 2: Jacket Zipper Replacement Animation */}
+        {/* SECTION 2 (Cinema Moment): Jacket Zipper Replacement Video */}
         <JacketZipperCanvas
           language={language}
           t={t.jacketZipper}
         />
 
-        {/* SECTION 3: Our Repair Services */}
+        {/* SECTION 3 (Interactive Moment): Craft Hotspot Inspector */}
+        <Showcase
+          language={language}
+          t={t.showcase}
+        />
+
+        {/* SECTION 4 (Interactive Moment): Draggable Before / After Comparison */}
+        <BeforeAfterSlider
+          language={language}
+          t={t.interactiveSlider}
+        />
+
+        {/* SECTION 5: Our Repair Services */}
         <Services
           language={language}
           t={t.services}
         />
 
-        {/* SECTION 4: About Our Craftsmanship & Heritage */}
+        {/* SECTION 6: About Our Craftsmanship & Heritage */}
         <About
           language={language}
           t={t.about}
         />
 
-        {/* SECTION 5: Why Choose Us */}
+        {/* SECTION 7: Why Choose Us */}
         <WhyUs
           language={language}
           t={t.whyUs}
         />
 
-        {/* SECTION 6: Shop Information and Contact */}
+        {/* SECTION 8: Shop Information and Contact */}
         <Contact
           language={language}
           t={t.contact}
         />
       </main>
 
-      {/* Footer */}
+      {/* Grounded Espresso Craft Footer */}
       <Footer
         language={language}
         t={t.footer}
       />
 
-      {/* Floating Instant WhatsApp Button with Ripple Glow */}
+      {/* Floating Instant WhatsApp Button */}
       <aside aria-label="Quick Actions" className="fixed bottom-6 right-6 z-40">
         <button
           onClick={handleFloatingWhatsApp}
-          className="relative group p-4 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white shadow-[0_10px_30px_rgba(16,185,129,0.4)] hover:shadow-[0_15px_40px_rgba(16,185,129,0.6)] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center"
+          className="px-4 py-3.5 rounded-full bg-[#15803D] hover:bg-[#166534] text-white shadow-[0_8px_24px_rgba(31,27,22,0.18)] active:scale-[0.98] transition-[background-color,transform] duration-150 flex items-center gap-2 border border-white/15"
           aria-label="Direct WhatsApp Contact"
         >
-          <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-25 pointer-events-none" />
-          <MessageCircle className="w-6 h-6 fill-current" />
-          <span className="hidden group-hover:inline-block ml-2 text-xs font-bold tracking-wide transition-all duration-300 whitespace-nowrap pr-1">
-            {language === 'gu' ? 'વાત કરો' : 'Chat with Us'}
+          <MessageCircle className="w-5 h-5" strokeWidth={1.75} />
+          <span className="hidden sm:inline text-xs font-medium tracking-normal">
+            WhatsApp
           </span>
         </button>
       </aside>

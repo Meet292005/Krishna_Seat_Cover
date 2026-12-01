@@ -4,32 +4,37 @@
 
 @layer base {
   * {
-    border-color: rgba(197, 138, 85, 0.18);
+    border-color: rgba(31, 27, 22, 0.12);
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #080706;
-    color: #E5D5C5;
+    background-color: #F7F4EE;
+    color: #1F1B16;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
-  /* Custom Apple-style scrollbar */
+  /* Custom subtle workshop scrollbar */
   ::-webkit-scrollbar {
     width: 7px;
     height: 7px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #080706;
+    background: #EFE9DF;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #9E5E32;
+    background: #8B4E24;
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #C58A55;
+    background: #542E15;
   }
+}
+
+/* Signature stitched leather seam hairline */
+.seam-divider {
+  border-top: 1px dashed rgba(139, 78, 36, 0.28);
 }

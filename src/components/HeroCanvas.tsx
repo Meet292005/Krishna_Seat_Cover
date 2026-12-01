@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Volume2, VolumeX, Sparkles, ChevronDown } from 'lucide-react';
+import { Volume2, VolumeX, ChevronDown, MessageCircle, ShieldCheck } from 'lucide-react';
 import { soundManager } from '../utils/audio';
 
 interface HeroCanvasProps {
@@ -43,7 +43,7 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({ language, t }) => {
 
   const handleExploreClick = () => {
     soundManager.playHapticClick(480, 0.04);
-    const elem = document.getElementById('jacket-zipper') || document.getElementById('services');
+    const elem = document.getElementById('showcase') || document.getElementById('services');
     if (elem) {
       elem.scrollIntoView({ behavior: 'smooth' });
     }
@@ -52,9 +52,9 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({ language, t }) => {
   return (
     <div
       id="home"
-      className="relative w-full h-screen min-h-[680px] bg-[#080706] overflow-hidden flex flex-col justify-between"
+      className="relative w-full h-screen min-h-[680px] bg-[#12110F] overflow-hidden flex flex-col justify-between"
     >
-      {/* High Quality 1080p Looping Source Video */}
+      {/* 1080p Looping Craft Video */}
       <video
         ref={videoRef}
         src="/videos/motorcycle-seat-cover.mp4"
@@ -62,74 +62,70 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({ language, t }) => {
         loop
         muted={!isAudioActive}
         playsInline
-        className="absolute inset-0 w-full h-full object-cover z-0 cursor-default"
+        className="absolute inset-0 w-full h-full object-cover z-0"
       />
 
-      {/* Deep cinematic obsidian atmospheric overlays */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#080706]/85 via-transparent to-[#080706]/95 pointer-events-none z-10" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-[#080706]/40 to-[#080706]/90 pointer-events-none z-10" />
+      {/* Quiet Dark Scrims so video reads clearly without competing glow */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#12110F]/80 via-[#12110F]/30 to-[#12110F]/90 pointer-events-none z-10" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#12110F]/80 via-[#12110F]/25 to-transparent pointer-events-none z-10" />
 
-      {/* Top Header Floating Space */}
-      <div className="relative z-20 pt-24 px-6 md:px-12 max-w-7xl mx-auto w-full flex justify-between items-start pointer-events-none">
-        {/* Main Hero Branding & Title */}
-        <div className="max-w-xl text-left pointer-events-auto">
-          {/* Small Craft Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#120E0C]/90 border border-[#C58A55]/35 backdrop-blur-md mb-4 shadow-xl shadow-black/60">
-            <span className="w-2 h-2 rounded-full bg-[#D89B62] animate-pulse" />
-            <span className="text-[11px] font-semibold tracking-[0.2em] text-[#F3E5D4] uppercase">
-              {t.smallLabel}
+      {/* Upper Content */}
+      <div className="relative z-20 pt-24 md:pt-28 px-6 md:px-12 max-w-7xl mx-auto w-full flex justify-between items-start gap-6">
+        <div className="max-w-xl text-left">
+          {/* Eyebrow */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#1C1A18]/90 border border-white/10 mb-4">
+            <span className="w-4 h-px bg-[#D89B62]" />
+            <span className="text-xs font-medium text-[#EFE9DE]">
+              {language === 'gu' ? 'હસ્તકલા • બાઇક સીટ અને બેગ રિપેર' : 'Handcrafted Bike Saddles & Bag Repair'}
             </span>
           </div>
 
-          {/* Main Headings */}
-          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.05] drop-shadow-2xl font-display">
-            <span className="block text-white/95">{t.mainHeadingLine1}</span>
-            <span className="block bg-gradient-to-r from-[#D89B62] via-[#F3E5D4] to-[#C58A55] bg-clip-text text-transparent">
-              {t.mainHeadingLine2}
-            </span>
+          {/* Solid High-Contrast Display Heading */}
+          <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-medium tracking-[-0.02em] text-[#EFE9DE] leading-[1.06] font-display">
+            <span className="block">{t.mainHeadingLine1}</span>
+            <span className="block text-[#D89B62] mt-1">{t.mainHeadingLine2}</span>
           </h1>
 
-          {/* Supporting Text */}
-          <p className="mt-4 text-sm sm:text-base text-[#A89C91] leading-relaxed max-w-lg drop-shadow-md">
+          {/* Supporting Copy */}
+          <p className="mt-4 text-sm sm:text-base text-[#AAA398] leading-relaxed max-w-lg">
             {t.supportingText}
           </p>
 
-          {/* Action Buttons */}
+          {/* Primary + Secondary Actions */}
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
               onClick={handleExploreClick}
-              className="group relative px-6 py-3 rounded-full bg-gradient-to-r from-[#9E5E32] via-[#B97542] to-[#D89B62] text-white text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 hover:shadow-[0_0_30px_rgba(216,155,98,0.45)] hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2"
+              className="h-11 px-5 rounded-lg bg-[#EFE9DE] hover:bg-white active:scale-[0.98] text-[#1F1B16] text-sm font-medium transition-[background-color,transform] duration-150 flex items-center gap-2"
             >
               <span>{t.ctaExplore}</span>
-              <ChevronDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
+              <ChevronDown className="w-4 h-4" strokeWidth={1.5} />
             </button>
 
             <button
               onClick={handleWhatsAppClick}
-              className="px-6 py-3 rounded-full bg-[#120E0C]/90 hover:bg-[#1A1411] text-[#F3E5D4] hover:text-white text-xs sm:text-sm font-semibold tracking-wide border border-[#C58A55]/35 backdrop-blur-md transition-all duration-300 hover:border-[#D89B62] hover:shadow-[0_0_25px_rgba(197,138,85,0.35)] active:scale-[0.98] flex items-center gap-2"
+              className="h-11 px-5 rounded-lg bg-[#1C1A18]/90 hover:bg-[#262421] active:scale-[0.98] text-[#EFE9DE] text-sm font-medium border border-white/15 transition-[background-color,border-color,transform] duration-150 flex items-center gap-2"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+              <MessageCircle className="w-4 h-4 text-[#4CC38A]" strokeWidth={1.5} />
               <span>{t.ctaWhatsApp}</span>
             </button>
           </div>
         </div>
 
-        {/* Right Floating Quick Controls */}
-        <div className="hidden lg:flex flex-col items-end gap-3 pointer-events-auto">
-          {/* Audio Toggle */}
+        {/* Audio Control */}
+        <div className="hidden lg:flex flex-col items-end">
           <button
             onClick={toggleSound}
-            className="px-3.5 py-2 rounded-full bg-[#120E0C]/90 border border-[#C58A55]/30 backdrop-blur-md text-xs text-[#F3E5D4] hover:text-white hover:border-[#D89B62] transition-all flex items-center gap-2 shadow-lg"
+            className="h-9 px-3.5 rounded-lg bg-[#1C1A18]/90 border border-white/15 text-xs font-medium text-[#EFE9DE] hover:bg-[#262421] transition-colors duration-150 flex items-center gap-2"
             title="Toggle audio"
           >
             {isAudioActive ? (
               <>
-                <Volume2 className="w-3.5 h-3.5 text-[#D89B62]" />
+                <Volume2 className="w-4 h-4 text-[#D89B62]" strokeWidth={1.5} />
                 <span>{t.soundOn}</span>
               </>
             ) : (
               <>
-                <VolumeX className="w-3.5 h-3.5 text-[#A89C91]" />
+                <VolumeX className="w-4 h-4 text-[#AAA398]" strokeWidth={1.5} />
                 <span>{t.soundOff}</span>
               </>
             )}
@@ -137,22 +133,21 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({ language, t }) => {
         </div>
       </div>
 
-      {/* Bottom Banner: Badhi j prakar na seatcover */}
-      <div className="relative z-20 pb-8 px-6 md:px-12 max-w-7xl mx-auto w-full">
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#120E0C]/90 border border-[#C58A55]/35 backdrop-blur-xl shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-4 w-full sm:w-auto">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#9E5E32] to-[#542E15] flex items-center justify-center shrink-0 border border-[#D89B62]/40 shadow-inner">
-              <Sparkles className="w-6 h-6 text-[#F3E5D4]" />
+      {/* Bottom Summary Card inside Cinema Frame */}
+      <div className="relative z-20 pb-6 px-6 md:px-12 max-w-7xl mx-auto w-full">
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#1C1A18]/95 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="w-11 h-11 rounded-xl bg-[#262421] border border-white/10 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-5 h-5 text-[#D89B62]" strokeWidth={1.5} />
             </div>
             <div>
-              <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest text-[#D89B62] font-semibold mb-0.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D89B62] animate-pulse" />
-                <span>{language === 'gu' ? 'સ્પેશિયલ ક્રાફ્ટ ફિનિશ' : 'SPECIAL CRAFT FINISH'}</span>
+              <div className="text-xs font-medium text-[#D89B62]">
+                {language === 'gu' ? 'સ્પેશિયલ ક્રાફ્ટ ફિનિશ' : 'Custom Workshop Craft'}
               </div>
-              <h3 className="text-lg sm:text-2xl font-extrabold text-white font-gujarati tracking-wide flex items-center gap-2">
-                <span>{language === 'gu' ? 'બધી જ પ્રકારના સીટ કવર' : 'બધી જ પ્રકારના સીટ કવર (All Types of Seat Covers)'}</span>
+              <h3 className="text-lg sm:text-xl font-semibold text-[#EFE9DE] font-gujarati">
+                {language === 'gu' ? 'બધી જ પ્રકારના સીટ કવર' : 'બધી જ પ્રકારના સીટ કવર (All Types of Seat Covers)'}
               </h3>
-              <p className="text-xs sm:text-sm text-[#A89C91] mt-0.5 font-gujarati">
+              <p className="text-xs sm:text-sm text-[#AAA398] mt-0.5 font-gujarati">
                 {language === 'gu'
                   ? 'હીરો સ્પ્લેન્ડર, રોયલ એનફિલ્ડ, એક્ટિવા સહિત તમામ બાઇક અને સ્કૂટર માટે પરફેક્ટ ફિટિંગ'
                   : 'Precision custom handcrafted fitting for Hero Splendor, Royal Enfield, Activa & all two-wheelers'}
@@ -160,21 +155,12 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({ language, t }) => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
-            <button
-              onClick={handleWhatsAppClick}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#9E5E32] via-[#B97542] to-[#D89B62] hover:shadow-[0_0_20px_rgba(216,155,98,0.4)] text-white text-xs font-semibold tracking-wide transition-all shadow-md flex items-center gap-2 whitespace-nowrap"
-            >
-              <span>{language === 'gu' ? 'ભાવ પૂછો' : 'Inquire Now'}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Bottom subtle scroll prompt */}
-        <div className="mt-3 flex items-center justify-center gap-2 text-[11px] text-[#A89C91]/80 tracking-widest uppercase">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#D89B62] animate-ping" />
-          <span>{language === 'gu' ? 'નીચે જેકેટ ઝિપ રિપેરિંગ જુઓ' : 'Scroll down for Jacket Zipper Repair'}</span>
-          <ChevronDown className="w-3.5 h-3.5 animate-bounce text-[#D89B62]" />
+          <button
+            onClick={handleWhatsAppClick}
+            className="h-10 px-4 rounded-lg bg-[#8B4E24] hover:bg-[#9E5E32] active:scale-[0.98] text-white text-xs font-medium transition-[background-color,transform] duration-150 whitespace-nowrap shrink-0"
+          >
+            {language === 'gu' ? 'ભાવ પૂછો' : 'Inquire Now'}
+          </button>
         </div>
       </div>
     </div>

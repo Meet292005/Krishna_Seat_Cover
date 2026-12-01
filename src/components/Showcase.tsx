@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, CheckCircle2, ChevronRight, Eye, ShieldCheck, Layers, Compass } from 'lucide-react';
+import { CheckCircle2, ChevronRight, Eye } from 'lucide-react';
 import { soundManager } from '../utils/audio';
 
 interface ShowcaseProps {
@@ -16,30 +16,30 @@ interface ShowcaseProps {
 }
 
 export const Showcase: React.FC<ShowcaseProps> = ({ language, t }) => {
-  const [activeFrameMode, setActiveFrameMode] = useState<'wall' | 'floating' | 'fitted'>('fitted');
-  const [activeHotspot, setActiveHotspot] = useState<number | null>(0);
+  const [activeFrameMode, setActiveFrameMode] = useState<'fitted' | 'floating' | 'wall'>('fitted');
+  const [activeHotspot, setActiveHotspot] = useState<number>(0);
 
   const framePreviews = {
-    wall: {
-      url: '/frames/ezgif-frame-030.jpg',
-      labelEn: 'Workshop Wall Mount',
-      labelGu: 'વર્કશોપ વોલ પ્રદર્શન',
-      descEn: 'Raw handcrafted brown diamond quilted leather before installation.',
-      descGu: 'ફિટિંગ પહેલાં હાથેથી તૈયાર થયેલ વિન્ટેજ ડાયમંડ સીટ કવર.',
-    },
-    floating: {
-      url: '/frames/ezgif-frame-140.jpg',
-      labelEn: 'Trajectory Alignment',
-      labelGu: 'એરોડાયનેમિક અલાઈનમેન્ટ',
-      descEn: 'Suspension and precise orientation towards the motorcycle chassis.',
-      descGu: 'હીરો સ્પ્લેન્ડરની સીટ સાથે એકરૂપ થવાની ચોક્કસ દિશા.',
-    },
     fitted: {
       url: '/frames/ezgif-frame-285.jpg',
       labelEn: 'Final Motorcycle Installation',
       labelGu: 'સંપૂર્ણ ઇન્સ્ટોલેશન લૂક',
       descEn: 'The completed Hero Splendor with flawless vintage brown leather finish.',
       descGu: 'નવા શાહી વિન્ટેજ બ્રાઉન લૂક સાથે તૈયાર હીરો સ્પ્લેન્ડર.',
+    },
+    floating: {
+      url: '/frames/ezgif-frame-140.jpg',
+      labelEn: 'Contour Alignment',
+      labelGu: 'એરોડાયનેમિક અલાઈનમેન્ટ',
+      descEn: 'Precision contour alignment fitted snugly onto the motorcycle saddle frame.',
+      descGu: 'હીરો સ્પ્લેન્ડરની સીટ સાથે એકરૂપ થવાની ચોક્કસ દિશા.',
+    },
+    wall: {
+      url: '/frames/ezgif-frame-030.jpg',
+      labelEn: 'Workshop Craft Piece',
+      labelGu: 'વર્કશોપ વોલ પ્રદર્શન',
+      descEn: 'Handcrafted brown diamond quilted leather prepared before final mounting.',
+      descGu: 'ફિટિંગ પહેલાં હાથેથી તૈયાર થયેલ વિન્ટેજ ડાયમંડ સીટ કવર.',
     },
   };
 
@@ -49,7 +49,7 @@ export const Showcase: React.FC<ShowcaseProps> = ({ language, t }) => {
       y: 42,
       titleEn: 'Hand-Stitched Diamond Quilt',
       titleGu: 'હાથેથી ગૂંથેલ ડાયમંડ સિલાઈ',
-      descEn: 'Double-row high-tensile nylon stitching that withstands years of heavy road friction.',
+      descEn: 'Double-row high-tensile nylon stitching that withstands years of daily road friction.',
       descGu: 'ડબલ રો હાઈ-ટેન્સાઈલ નાયલોન દોરો જે વર્ષોના ઘસારા સામે ટકે છે.',
     },
     {
@@ -57,22 +57,22 @@ export const Showcase: React.FC<ShowcaseProps> = ({ language, t }) => {
       y: 50,
       titleEn: 'Dual-Layer Ergonomic Foam',
       titleGu: 'ડબલ-લેયર આરામદાયક ફોમ',
-      descEn: 'Engineered memory cushioning absorbing spine vibrations during bumpy commutes.',
-      descGu: 'ખાસ મેમરી ફોમ જે ખાડા-ટેકરા વાળા રસ્તામાં કમરને સુરક્ષા આપે છે.',
+      descEn: 'High-density memory cushioning absorbing road vibrations during bumpy commutes.',
+      descGu: 'ખાસ મેમરી ફોમ જે ખાડા-ટેકરા વાળા રસ્તામાં કમરને આરામ આપે છે.',
     },
     {
       x: 75,
       y: 58,
       titleEn: 'Underside Heavy Tension Webbing',
       titleGu: 'નીચેની મજબૂત ટેન્શન પટ્ટીઓ',
-      descEn: 'Industrial rust-proof anchors ensuring the cover never shifts or wrinkles.',
+      descEn: 'Rust-proof anchors ensuring the seat cover stays tight without shifting or wrinkles.',
       descGu: 'કાટ ન લાગે તેવી ફિટિંગ પટ્ટીઓ જેથી કવર ક્યારેય લૂઝ ન પડે.',
     },
   ];
 
   const handleHotspotClick = (index: number) => {
     soundManager.playHapticClick(620, 0.05);
-    setActiveHotspot(activeHotspot === index ? null : index);
+    setActiveHotspot(index);
   };
 
   const handleExploreClick = () => {
@@ -83,142 +83,163 @@ export const Showcase: React.FC<ShowcaseProps> = ({ language, t }) => {
     }
   };
 
-  return (
-    <section id="showcase" className="relative py-28 md:py-36 bg-[#090807] overflow-hidden border-t border-[#8B542F]/15">
-      {/* Background Lighting */}
-      <div className="absolute top-1/3 right-10 w-[600px] h-[600px] bg-[#8B542F]/15 rounded-full blur-[140px] pointer-events-none" />
+  const activeSpot = hotspots[activeHotspot];
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        {/* Section Heading */}
+  return (
+    <section id="showcase" className="relative py-20 md:py-28 bg-[#F7F4EE] border-b border-[#1F1B16]/10">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        {/* Section Header */}
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#15110F] border border-[#8B542F]/30 mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#B77A4C]" />
-            <span className="text-[11px] font-semibold tracking-[0.2em] text-[#E8D7C3] uppercase">
-              {t.tag}
-            </span>
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#8B4E24] mb-3">
+            <span className="w-5 h-px bg-[#8B4E24]" />
+            <span>{t.tag}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-6xl font-extrabold text-white tracking-tight font-display">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1F1B16] tracking-tight font-display">
             {t.heading}
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-[#A69B90] leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#5E554A] leading-relaxed">
             {t.subheading}
           </p>
         </div>
 
         {/* Interactive View Selector Tabs */}
-        <div className="mt-10 flex flex-wrap gap-3">
-          {(['fitted', 'floating', 'wall'] as const).map((mode) => (
-            <button
-              key={mode}
-              onClick={() => {
-                soundManager.playHapticClick(520, 0.04);
-                setActiveFrameMode(mode);
-              }}
-              className={`px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all duration-300 flex items-center gap-2 ${
-                activeFrameMode === mode
-                  ? 'bg-gradient-to-r from-[#8B542F] to-[#B77A4C] text-white shadow-lg shadow-[#8B542F]/30'
-                  : 'bg-[#15110F] text-[#A69B90] border border-white/5 hover:border-[#8B542F]/40 hover:text-white'
-              }`}
-            >
-              <Eye className="w-3.5 h-3.5" />
-              <span>{language === 'gu' ? framePreviews[mode].labelGu : framePreviews[mode].labelEn}</span>
-            </button>
-          ))}
+        <div className="mt-8 flex flex-wrap items-center gap-2">
+          {(['fitted', 'floating', 'wall'] as const).map((mode) => {
+            const isSelected = activeFrameMode === mode;
+            return (
+              <button
+                key={mode}
+                onClick={() => {
+                  soundManager.playHapticClick(520, 0.04);
+                  setActiveFrameMode(mode);
+                }}
+                className={`h-10 px-4 rounded-lg text-xs font-medium transition-[background-color,color,border-color] duration-150 flex items-center gap-2 border ${
+                  isSelected
+                    ? 'bg-[#8B4E24] text-white border-[#8B4E24]'
+                    : 'bg-[#FFFFFF] text-[#5E554A] border-[#1F1B16]/10 hover:text-[#1F1B16] hover:border-[#1F1B16]/25'
+                }`}
+              >
+                <Eye className="w-4 h-4" strokeWidth={1.5} />
+                <span>{language === 'gu' ? framePreviews[mode].labelGu : framePreviews[mode].labelEn}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Main Showcase Stage */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left: 16:9 Cinematic Viewer with Interactive Inspection Hotspots */}
-          <div className="lg:col-span-8 relative rounded-3xl overflow-hidden border border-[#8B542F]/40 shadow-2xl bg-[#15110F] group">
+        {/* Main Interactive Stage */}
+        <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left: 16:9 Interactive Craft Viewer */}
+          <div className="lg:col-span-8 rounded-2xl overflow-hidden border border-[#1F1B16]/10 bg-[#12110F] shadow-[0_8px_24px_rgba(31,27,22,0.08)]">
             <div className="relative aspect-video w-full overflow-hidden">
               <img
                 src={framePreviews[activeFrameMode].url}
                 alt="Motorcycle Seat Cover Craftsmanship"
-                className="w-full h-full object-cover object-center transition-all duration-700 group-hover:scale-103"
+                className="w-full h-full object-cover object-center transition-opacity duration-300"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#12110F]/80 via-transparent to-[#12110F]/20 pointer-events-none" />
 
-              {/* Hotspot Markers on the Image */}
-              {hotspots.map((hs, idx) => (
-                <div
-                  key={idx}
-                  style={{ top: `${hs.y}%`, left: `${hs.x}%` }}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 z-20"
-                >
-                  <button
-                    onClick={() => handleHotspotClick(idx)}
-                    className="relative group/hotspot flex items-center justify-center"
-                    aria-label="Inspect detail"
+              {/* Clickable Craft Hotspots 1-3 */}
+              {hotspots.map((hs, idx) => {
+                const isCurrent = activeHotspot === idx;
+                return (
+                  <div
+                    key={idx}
+                    style={{ top: `${hs.y}%`, left: `${hs.x}%` }}
+                    className="absolute -translate-x-1/2 -translate-y-1/2 z-20"
                   >
-                    <span className="absolute w-8 h-8 rounded-full bg-[#B77A4C]/40 animate-ping" />
-                    <span className="relative w-6 h-6 rounded-full bg-[#8B542F] border-2 border-white flex items-center justify-center text-[10px] font-bold text-white shadow-lg">
+                    <button
+                      onClick={() => handleHotspotClick(idx)}
+                      className={`w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-semibold tabular-nums transition-[background-color,transform,border-color] duration-150 ${
+                        isCurrent
+                          ? 'bg-[#8B4E24] border-white text-white scale-110'
+                          : 'bg-[#1F1B16]/85 border-white/80 text-white hover:bg-[#8B4E24]'
+                      }`}
+                      aria-label={`Inspect hotspot ${idx + 1}`}
+                    >
                       {idx + 1}
-                    </span>
+                    </button>
+                  </div>
+                );
+              })}
+
+              {/* Caption Strip inside Image */}
+              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-xs">
+                <div className="bg-[#12110F]/85 text-[#EFE9DE] px-3 py-1.5 rounded-lg border border-white/10">
+                  {language === 'gu' ? framePreviews[activeFrameMode].descGu : framePreviews[activeFrameMode].descEn}
+                </div>
+                <div className="hidden sm:block text-xs text-[#EFE9DE] bg-[#12110F]/85 px-3 py-1.5 rounded-lg border border-white/10">
+                  {language === 'gu' ? 'વિગતો જોવા ૧-૩ પર ક્લિક કરો' : 'Tap pins 1–3 to inspect'}
+                </div>
+              </div>
+            </div>
+
+            {/* Active Hotspot Inspector Bar */}
+            <div className="p-4 sm:p-5 bg-[#FDFBF7] border-t border-[#1F1B16]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-start gap-3">
+                <span className="w-7 h-7 rounded-md bg-[#8B4E24] text-white text-xs font-semibold tabular-nums flex items-center justify-center shrink-0 mt-0.5">
+                  0{activeHotspot + 1}
+                </span>
+                <div>
+                  <div className="text-sm font-semibold text-[#1F1B16] flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#8B4E24] shrink-0" strokeWidth={1.5} />
+                    <span>{language === 'gu' ? activeSpot.titleGu : activeSpot.titleEn}</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#5E554A] mt-0.5 leading-relaxed">
+                    {language === 'gu' ? activeSpot.descGu : activeSpot.descEn}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                {hotspots.map((_, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => handleHotspotClick(idx)}
+                    className={`px-2.5 py-1 rounded-md text-xs font-medium tabular-nums border transition-colors duration-150 ${
+                      activeHotspot === idx
+                        ? 'bg-[#8B4E24] text-white border-[#8B4E24]'
+                        : 'bg-[#EFE9DF] text-[#5E554A] border-[#1F1B16]/10 hover:text-[#1F1B16]'
+                    }`}
+                  >
+                    #{idx + 1}
                   </button>
-
-                  {/* Hotspot Popover Tooltip */}
-                  {activeHotspot === idx && (
-                    <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-64 p-3.5 rounded-xl bg-[#15110F]/95 border border-[#B77A4C]/60 backdrop-blur-xl shadow-2xl text-left animate-in fade-in zoom-in-95 duration-200 z-30">
-                      <div className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#B77A4C]" />
-                        <span>{language === 'gu' ? hs.titleGu : hs.titleEn}</span>
-                      </div>
-                      <div className="mt-1 text-[11px] text-[#A69B90] leading-relaxed">
-                        {language === 'gu' ? hs.descGu : hs.descEn}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-
-              {/* Bottom Info Strip inside Viewer */}
-              <div className="absolute bottom-4 left-6 right-6 flex items-center justify-between text-xs text-[#E8D7C3]">
-                <div className="flex items-center gap-2 bg-black/70 px-3 py-1.5 rounded-lg border border-white/10 backdrop-blur-md">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                  <span>{language === 'gu' ? framePreviews[activeFrameMode].descGu : framePreviews[activeFrameMode].descEn}</span>
-                </div>
-                <div className="hidden sm:block text-[11px] text-[#A69B90] bg-black/60 px-2.5 py-1 rounded-md">
-                  {language === 'gu' ? 'હોટસ્પોટ પર ક્લિક કરી વિગતો જુઓ' : 'Click hotspots 1-3 to inspect details'}
-                </div>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Right: Technical Features Breakdown & Spec Card */}
-          <div className="lg:col-span-4 space-y-6">
-            <div className="p-6 rounded-3xl bg-[#15110F] border border-[#8B542F]/30 shadow-xl">
-              <div className="text-xs font-mono text-[#B77A4C] tracking-widest uppercase">
+          {/* Right: Technical Features Breakdown Card */}
+          <div className="lg:col-span-4">
+            <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#1F1B16]/10 shadow-[0_1px_3px_rgba(31,27,22,0.06)]">
+              <div className="text-xs font-medium text-[#8B4E24]">
                 {t.specCardSubtitle}
               </div>
-              <h3 className="text-xl font-bold text-white font-display mt-1">
+              <h3 className="text-xl font-semibold text-[#1F1B16] font-display mt-1">
                 {t.specCardTitle}
               </h3>
 
-              {/* 4 Feature Points */}
-              <div className="mt-6 space-y-4">
+              <div className="mt-5 space-y-4">
                 {t.features.map((feat, fIdx) => (
-                  <div key={fIdx} className="space-y-1 border-b border-white/5 pb-3 last:border-b-0 last:pb-0">
-                    <div className="text-xs font-bold text-white flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#B77A4C]" />
-                      <span>{feat.title}</span>
+                  <div key={fIdx} className="space-y-1 pb-3 seam-divider first:border-t-0 first:pt-0 pt-3">
+                    <div className="text-sm font-semibold text-[#1F1B16]">
+                      {feat.title}
                     </div>
-                    <p className="text-[11px] text-[#A69B90] leading-relaxed pl-3.5">
+                    <p className="text-xs text-[#5E554A] leading-relaxed">
                       {feat.desc}
                     </p>
                   </div>
                 ))}
               </div>
 
-              {/* CTA Action */}
-              <div className="mt-6 pt-4 border-t border-white/10">
+              <div className="mt-6 pt-4 border-t border-[#1F1B16]/10">
                 <button
                   onClick={handleExploreClick}
-                  className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-[#8B542F] to-[#B77A4C] hover:from-[#9D5F35] hover:to-[#C68555] text-white text-xs font-semibold tracking-wide transition-all duration-300 shadow-lg shadow-[#8B542F]/20 flex items-center justify-center gap-2 group"
+                  className="w-full h-11 px-4 rounded-lg bg-[#1F1B16] hover:bg-[#8B4E24] active:scale-[0.98] text-white text-xs sm:text-sm font-medium transition-[background-color,transform] duration-150 flex items-center justify-center gap-2"
                 >
                   <span>{t.cta}</span>
-                  <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
                 </button>
               </div>
             </div>
