@@ -14,8 +14,8 @@ export const CinematicTransition: React.FC<CinematicTransitionProps> = ({ langua
           <span className="w-5 h-px bg-[#8B4E24]" />
           <span>
             {language === 'gu'
-              ? 'પ્રકરણ ૦૨ • રિપેરિંગ અને પુનર્જીવન'
-              : 'Chapter 02 — Garment & Zipper Restoration'}
+              ? 'જેકેટ અને બેગ રિપેરિંગ'
+              : 'Jacket & Zipper Care'}
           </span>
           <span className="w-5 h-px bg-[#8B4E24]" />
         </div>
@@ -23,15 +23,15 @@ export const CinematicTransition: React.FC<CinematicTransitionProps> = ({ langua
         {/* High-Contrast Espresso Heading */}
         <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[#1F1B16] tracking-tight font-display">
           {language === 'gu'
-            ? 'સવારીથી આગળ, અસલી કારીગરી'
-            : 'Beyond the Saddle: Jacket & Zipper Mastery'}
+            ? 'સીટ કવર ઉપરાંત, જેકેટ અને બેગની પાકી મરામત'
+            : 'The Same Care for Your Jackets & Bags'}
         </h3>
 
         {/* Readable Umber Subtitle */}
         <p className="mt-3 text-sm sm:text-base text-[#5E554A] max-w-xl mx-auto leading-relaxed">
           {language === 'gu'
-            ? 'મોટરસાઇકલ સીટની જેમ જ તમારા મનપસંદ લેધર જેકેટ અને કપડાં માટે પણ વિશ્વસનીય અને ટકાઉ રિપેરિંગ.'
-            : 'Applying the same careful leathercraft and heavy-duty precision to restore your jackets, bags, and zippers.'}
+            ? 'બાઇક સીટની જેમ જ તમારા લેધર જેકેટ, સ્કૂલ બેગ અને ટ્રોલી સૂટકેસની ચેઇન પણ મજબૂત રીતે બદલી આપવામાં આવે છે.'
+            : 'Just like our custom seat covers, we replace broken metal zippers on leather jackets, winter wear, and bags with clean, durable stitching.'}
         </p>
 
         {/* Quiet Scroll Indicator */}

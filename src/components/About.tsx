@@ -160,7 +160,7 @@ export const About: React.FC<AboutProps> = ({ language, t }) => {
                   {language === 'gu' ? 'હીરો સ્પ્લેન્ડર પર ફિટિંગ' : 'Fitted On Hero Splendor'}
                 </div>
                 <h4 className="mt-1 text-base font-semibold text-[#1F1B16] font-display">
-                  {language === 'gu' ? 'પરફેક્ટ અને રોયલ લૂક' : 'The Completed Masterpiece Finish'}
+                  {language === 'gu' ? 'ફિટિંગ પછીનો તૈયાર લૂક' : 'Clean, Wrinkle-Free Final Fit'}
                 </h4>
                 <p className="text-xs text-[#5E554A] mt-1 leading-relaxed">
                   {language === 'gu'
